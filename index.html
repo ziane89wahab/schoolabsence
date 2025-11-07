@@ -1,0 +1,3760 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <style>
+         :root {
+  --primary: #6366f1;
+  --primary-dark: #4f46e5;
+  --secondary: #f59e0b;
+  --accent: #10b981;
+  --text: #1f2937;
+  --text-light: #6b7280;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --border: #e5e7eb;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  line-height: 1.6;
+}
+
+/* رأس بتصميم عصري */
+header {
+  background: var(--gradient);
+  color: white;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(10px);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  font-family: 'Akhbar MT Thuluth', 'Traditional Arabic', serif;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto; /* تغيير من margin-right إلى margin-left */
+}
+header h1 i {
+  font-size: 24px;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 8px;
+  border-radius: 50%;
+}
+
+/* أزرار الرأس */
+.header-left-actions {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  z-index: 1010;
+}
+
+.license-btn, .contact-btn {
+  background: rgba(255, 255, 255, 0.95);
+  border: none;
+  border-radius: 12px;
+  padding: 10px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--text);
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.license-btn:hover, .contact-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.license-btn i { color: var(--primary); }
+.contact-btn i { color: var(--accent); }
+
+.back-btn {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+  transform: scale(1.1);
+  background: white;
+}
+
+/* لوحة الترخيص */
+#licensePanel {
+  position: absolute;
+  left: 20px;
+  top: 70px;
+  min-width: 280px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow-lg);
+  padding: 20px;
+  display: none;
+  z-index: 1005;
+  direction: rtl;
+  text-align: right;
+  font-size: 14px;
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #d32f2f;
+}
+
+#activateOpenBtn {
+  margin-top: 12px;
+  display: inline-block;
+  padding: 12px 20px;
+  background: var(--primary);
+  color: white;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 800;
+  transition: all 0.3s ease;
+  width: 100%;
+}
+
+#activateOpenBtn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+/* لوحة المعلومات */
+.meta-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  margin: 20px auto 0;
+  padding: 20px;
+  width: min(100%, 1200px);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+}
+
+.meta-lines {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+}
+
+.meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--border);
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  color: var(--text);
+  padding: 10px 16px;
+  border-radius: 25px;
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+}
+
+.meta-chip:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.meta-chip i {
+  font-size: 14px;
+  color: var(--primary);
+}
+
+/* تحسين زر إدخال السنة */
+.meta-actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 15px;
+  flex-wrap: wrap;
+}
+
+.meta-actions .info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-weight: 600;
+  box-shadow: var(--shadow);
+}
+
+#schoolYear {
+  width: 120px;
+  padding: 10px 12px;
+  border: 2px solid var(--border);
+  border-radius: 8px;
+  font-size: 14px;
+  background: var(--surface);
+  transition: all 0.3s ease;
+  font-weight: 600;
+}
+
+#schoolYear:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+/* الأزرار الدائرية */
+.top-row {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.circle-btn {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.circle-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--gradient);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.circle-btn:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary);
+}
+
+.circle-btn:hover::before {
+  opacity: 0.1;
+}
+
+.circle-btn i {
+  font-size: 20px;
+  color: var(--primary);
+  z-index: 1;
+  transition: all 0.3s ease;
+}
+
+.circle-btn:hover i {
+  color: var(--primary-dark);
+  transform: scale(1.1);
+}
+
+.circle-btn small {
+  margin-top: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-light);
+  z-index: 1;
+}
+
+/* شريط الأقسام */
+.classes-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  width: min(100%, 1200px);
+  margin: 0 auto 10px;
+}
+
+.class-rect {
+  min-width: 120px;
+  height: 48px;
+  padding: 0 16px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+  position: relative;
+  transition: all 0.3s ease;
+  font-weight: 800;
+  font-size: 13px;
+}
+
+.class-rect:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-lg);
+}
+
+/* الأشهر */
+.months-wrap {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.months {
+  display: flex;
+  gap: 10px;
+  padding: 10px 20px;
+  margin: 0 auto;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  max-width: 1200px;
+}
+
+.month-btn {
+  scroll-snap-align: center;
+  padding: 12px 20px;
+  border-radius: 15px;
+  border: 2px solid var(--border);
+  font-weight: 800;
+  cursor: pointer;
+  min-width: 120px;
+  text-align: center;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  transition: all 0.3s ease;
+}
+
+.month-btn:hover {
+  transform: translateY(-2px);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-lg);
+}
+
+/* المنطقة الرئيسية */
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 15px 20px 120px;
+}
+
+.grid-wrap {
+  display: flex;
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--surface);
+  min-height: 400px;
+  width: min(100%, 1200px);
+  margin: 0 auto;
+  box-shadow: var(--shadow);
+}
+
+/* جدول الغيابات */
+table.attendance {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: max-content;
+}
+
+table.attendance th, table.attendance td {
+  border: 1px solid #e9eef5;
+  padding: 3px 4px;
+  min-width: 38px;
+  text-align: center;
+  font-size: 10px;
+  background: #fff;
+}
+
+/* العمود الأول - مستطيل */
+table.attendance th.stickyName,
+table.attendance td.stickyName {
+  width: 180px !important;
+  min-width: 180px !important;
+  text-align: right;
+}
+/* تحسين العمود الأول - الاسم واللقب */
+table.attendance td.stickyName {
+  font-size: 13px !important;
+  font-weight: 800 !important;
+}
+
+table.attendance td.stickyName strong {
+  color: #000 !important;
+  font-weight: 900 !important;
+}
+
+table.attendance td.stickyName div {
+  color: #dc2626 !important;
+  font-weight: 800 !important;
+  font-size: 11px !important;
+}
+/* تحسين العمود الأول - الاسم واللقب والعنوان */
+table.attendance th.stickyName,
+table.attendance td.stickyName {
+  text-align: center !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+}
+
+table.attendance td.stickyName strong {
+  color: #000 !important;
+  font-weight: 900 !important;
+  display: block;
+}
+
+table.attendance td.stickyName div {
+  color: #dc2626 !important;
+  font-weight: 800 !important;
+  font-size: 13px !important;
+  display: block;
+}
+/* ألوان الغياب */
+td.half { 
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important; 
+  color: white !important; 
+}
+
+td.full { 
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important; 
+  color: white !important; 
+}
+
+td.holiday { 
+  background: linear-gradient(135deg, #9ca3af 0%, #6b7280 100%) !important; 
+  color: white !important; 
+  min-width: 20px !important;
+  width: 28px !important;
+  padding: 2px 3px !important;
+  font-size: 7px !important;
+  line-height: 1 !important;
+}
+/* الأزرار */
+.btn {
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: none;
+  background: var(--primary);
+  color: white;
+  cursor: pointer;
+  font-weight: 800;
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow);
+}
+
+.btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.btn.secondary {
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  color: var(--text);
+  border: 2px solid var(--border);
+}
+
+/* تحسين النوافذ الثانوية */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 10000;
+  backdrop-filter: blur(8px);
+}
+
+.card {
+  background: var(--surface);
+  padding: 30px;
+  border-radius: 20px;
+  max-width: 500px;
+  width: 100%;
+  max-height: 85vh;
+  overflow: auto;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  animation: modalSlideIn 0.3s ease-out;
+}
+
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.card h3 {
+  margin: 0 0 20px 0;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text);
+  text-align: center;
+  border-bottom: 2px solid var(--primary);
+  padding-bottom: 10px;
+}
+
+.form-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-direction: column;
+}
+/* تصميم قائمة التلاميذ */
+/* ===== تصميم قائمة التلاميذ ===== */
+.students-col {
+    width: 280px;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    border-right: 2px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow-y: auto;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+}
+
+.students-col .header {
+    background: var(--primary);
+    color: white;
+    padding: 16px;
+    font-weight: 800;
+    font-size: 16px;
+    text-align: center;
+    border-bottom: 2px solid var(--primary-dark);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+/* تصميم صف التلميذ */
+.student-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    margin: 4px 8px;
+    border-radius: 8px;
+}
+
+.student-row:hover {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    transform: translateX(5px);
+    box-shadow: var(--shadow);
+}
+
+.student-name {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.student-name strong {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--text);
+}
+
+.student-row:hover .student-name strong {
+    color: white;
+}
+
+.student-name span {
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+.student-row:hover .student-name span {
+    color: rgba(255,255,255,0.9);
+}
+
+.student-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.student-delete-btn {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    border: none;
+    border-radius: 6px;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: white;
+    transition: all 0.3s ease;
+    opacity: 0.7;
+}
+
+.student-delete-btn:hover {
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+    transform: scale(1.1);
+    opacity: 1;
+}
+
+.student-delete-btn i {
+    font-size: 12px;
+}
+
+.no-students-message {
+    padding: 20px;
+    text-align: center;
+    color: var(--text-light);
+    font-style: italic;
+    background: var(--surface);
+    margin: 10px;
+    border-radius: 12px;
+    border: 2px dashed var(--border);
+}
+@media (min-width: 480px) {
+  .form-row {
+    flex-direction: row;
+  }
+}
+
+.form-row input, .form-row select, textarea {
+  flex: 1;
+  padding: 14px 16px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  font-size: 16px;
+  background: var(--surface);
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.form-row input:focus, .form-row select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+/* تحسين أزرار النوافذ */
+.modal .btn {
+  padding: 14px 24px;
+  border-radius: 12px;
+  border: none;
+  background: var(--primary);
+  color: white;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  margin: 5px;
+  min-width: 120px;
+  box-shadow: var(--shadow);
+}
+
+.modal .btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.modal .btn.secondary {
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  color: var(--text);
+  border: 2px solid var(--border);
+}
+
+.modal .btn.secondary:hover {
+  background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+  border-color: var(--primary);
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 25px;
+  flex-wrap: wrap;
+}
+/* التجاوب */
+@media (max-width: 768px) {
+  .header-left-actions {
+    gap: 8px;
+  }
+  
+  .license-btn, .contact-btn {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+  
+  .circle-btn {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .students-col {
+    width: 180px;
+  }
+  
+  table.attendance th, table.attendance td {
+    min-width: 36px;
+    padding: 4px 6px;
+  }
+
+  .modal {
+    padding: 15px;
+  }
+  
+  .card {
+    padding: 20px;
+    border-radius: 16px;
+  }
+  
+  .card h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+  }
+  
+  .form-row input, .form-row select, textarea {
+    padding: 12px 14px;
+    font-size: 16px;
+  }
+  
+  .modal-actions {
+    flex-direction: column;
+  }
+  
+  .modal .btn {
+    width: 100%;
+    margin: 2px 0;
+  }
+  
+  .meta-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+  
+  .meta-actions .info {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  header {
+    justify-content: center;
+  }
+  
+  header h1 {
+    margin-right: 0;
+  }
+/* إخفاء كل المعلومات أسفل الجدول ما عدا نسبة الغياب */
+.stats > div:not(:nth-child(6)) {
+  display: none;
+}
+
+.stats > div:nth-child(6) {
+  display: block !important;
+  font-weight: 800;
+  font-size: 14px;
+  color: var(--primary);
+  text-align: center;
+  padding: 8px;
+  background: var(--surface);
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  margin: 0 auto;
+  width: fit-content;
+}
+
+/* إخفاء لوحة التقرير في الشاشات الصغيرة */
+.report-panel {
+  display: none !important;
+}
+
+/* إخفاء قسم "الأكثر غيابًا" */
+.stats > div:nth-child(7),
+.stats > div:nth-child(8) {
+  display: none !important;
+}
+}
+/* ===== شريط الأدوات المحسن ===== */
+.toolbar-line {
+  width: min(100%, 1200px);
+  margin: 0 auto 15px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 0 20px;
+}
+
+.toolbar-line .icon-btn {
+  background: linear-gradient(135deg, var(--surface) 0%, #f8fafc 100%);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  cursor: pointer;
+  padding: 10px 16px;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--text);
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+}
+
+.toolbar-line .icon-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--gradient);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 0;
+}
+
+.toolbar-line .icon-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary);
+}
+
+.toolbar-line .icon-btn:hover::before {
+  opacity: 0.1;
+}
+
+.toolbar-line .icon-btn i {
+  color: var(--primary);
+  font-size: 16px;
+  z-index: 1;
+  transition: all 0.3s ease;
+}
+
+.toolbar-line .icon-btn:hover i {
+  color: var(--primary-dark);
+  transform: scale(1.1);
+}
+
+.toolbar-line .icon-btn span {
+  z-index: 1;
+  font-weight: 700;
+}
+
+/* تحسين التجاوب لشريط الأدوات */
+@media (max-width: 768px) {
+  .toolbar-line {
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 0 15px;
+  }
+  
+  .toolbar-line .icon-btn {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+  
+  .toolbar-line .icon-btn span {
+    display: none;
+  }
+  
+  .toolbar-line .icon-btn i {
+    font-size: 14px;
+    margin: 0;
+  }
+  /* إخفاء كل المعلومات أسفل الجدول ما عدا نسبة الغياب */
+.stats > div:not(:nth-child(6)) {
+  display: none;
+}
+
+.stats > div:nth-child(6) {
+  display: block !important;
+  font-weight: 600 !important;
+  font-size: 16px !important;
+  font-family: DecoType Thuluth, sans-serif !important;
+  color: var(--primary) !important;
+  text-align: right !important;
+  padding: 10px 15px !important;
+  background: var(--surface) !important;
+  border-radius: 8px !important;
+  border: 2px solid var(--primary) !important;
+  margin: 0 !important;
+  margin-right: 0 !important;
+  margin-left: auto !important;
+  width: fit-content !important;
+}
+
+/* إخفاء لوحة التقرير في الشاشات الصغيرة */
+.report-panel {
+  display: none !important;
+}
+
+/* إخفاء قسم "الأكثر غيابًا" */
+.stats > div:nth-child(7),
+.stats > div:nth-child(8) {
+  display: none !important;
+}
+
+/* محاذاة الـ stats لليمين */
+.stats {
+  text-align: right !important;
+  display: flex !important;
+  justify-content: flex-end !important;
+}
+}
+/* === أيام العمل كأيقونات === */
+.workdays {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+    margin: 6px auto 0;
+    width: min(100%, 1200px);
+}
+
+.workday-icon {
+    width: 70px;
+    height: 70px;
+    border-radius: 16px;
+    background: #fff;
+    border: 2px solid #e6e6e6;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.workday-icon:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+.workday-icon.active {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
+}
+
+.workday-icon.active i {
+    color: #fff;
+}
+
+.workday-icon i {
+    font-size: 20px;
+    color: var(--brand);
+    margin-bottom: 6px;
+    transition: color 0.2s ease;
+}
+
+.workday-icon span {
+    font-size: 11px;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.2;
+}
+
+.workday-icon small {
+    font-size: 9px;
+    opacity: 0.8;
+    margin-top: 2px;
+}
+
+/* أيقونات محددة لكل يوم */
+.workday-sun i { color: #dc3545; }
+.workday-mon i { color: #0d6efd; }
+.workday-tue i { color: #198754; }
+.workday-wed i { color: #ffc107; }
+.workday-thu i { color: #6f42c1; }
+.workday-fri i { color: #fd7e14; }
+.workday-sat i { color: #20c997; }
+
+.workday-icon.active.workday-sun i,
+.workday-icon.active.workday-mon i,
+.workday-icon.active.workday-tue i,
+.workday-icon.active.workday-wed i,
+.workday-icon.active.workday-thu i,
+.workday-icon.active.workday-fri i,
+.workday-icon.active.workday-sat i {
+    color: #fff;
+}
+
+/* تحسين التصميم للشاشات الصغيرة */
+@media (max-width: 768px) {
+    .workday-icon {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .workday-icon i {
+        font-size: 18px;
+    }
+    
+    .workday-icon span {
+        font-size: 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .workdays {
+        gap: 8px;
+    }
+    
+    .workday-icon {
+        width: 55px;
+        height: 55px;
+    }
+    
+    .workday-icon i {
+        font-size: 16px;
+        margin-bottom: 4px;
+    }
+    
+    .workday-icon span {
+        font-size: 9px;
+    }
+}
+.workdays-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: #fff;
+    border: 1px solid #e6e6e6;
+    border-radius: 12px;
+    padding: 10px 16px;
+    margin-bottom: 10px;
+    box-shadow: 0 1px 4px rgba(0,0,0,.06);
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--ink);
+}
+
+.workdays-header i {
+    color: var(--brand);
+    font-size: 16px;
+}
+.workday-icon.active {
+    background: var(--brand);
+    border-color: var(--brand);
+    box-shadow: 0 0 15px rgba(30, 115, 190, 0.7);
+    transform: scale(1.05);
+}
+
+.workday-icon:not(.active) {
+    opacity: 0.4;
+    filter: grayscale(150%);
+    transform: scale(0.9);
+}
+
+.workday-icon {
+    width: 50px;
+    height: 50px;
+    transition: all 0.2s ease;
+}
+.workday-icon span {
+    color: #000;
+    font-weight: 700;
+}
+.workday-icon small {
+    color: #000;
+    font-weight: 700;
+}
+.workdays-header {
+    transition: transform .12s;
+}
+
+.workdays-header:hover {
+    transform: translateY(-2px);
+}
+.toolbar-line {
+    justify-content: flex-start;
+    margin-top: 20px;
+    padding-right: 20px;
+}
+
+.toolbar-line .icon-btn {
+    margin-bottom: 10px;
+}
+.months {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    overflow-x: visible;
+}
+
+.month-btn {
+    min-width: 90px;
+    font-size: 13px;
+    padding: 8px 10px;
+}
+.classes-row {
+    margin-top: 8px;
+    margin-bottom: 8px;
+}
+
+.class-rect {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: 2px solid #5a67d8;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+    color: white;
+}
+
+.class-rect:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 18px rgba(102, 126, 234, 0.4);
+}
+
+.class-name-in {
+    color: white;
+    font-weight: 900;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+.classes-row {
+    margin-top: 8px;
+    margin-bottom: 8px;
+}
+
+.class-rect {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: 2px solid #5a67d8;
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+    color: white;
+}
+
+.class-rect:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 18px rgba(102, 126, 234, 0.4);
+}
+
+.class-name-in {
+    color: white;
+    font-weight: 900;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+/* ===== تحسين تصميم أزرار القسم - مصحح ===== */
+/* ===== تحسين تصميم أزرار القسم - مصحح ===== */
+.class-item {
+    position: relative;
+    display: inline-block;
+}
+
+.class-actions {
+    position: absolute;
+    bottom: -29px;
+    left: 50%;
+    transform: translateX(-50%) translateY(15px);
+    display: none;
+    flex-direction: row;
+    gap: 3px;
+    background: rgba(255, 255, 255, 0.98);
+    backdrop-filter: blur(10px);
+    border-radius: 6px;
+    padding: 3px;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    z-index: 100;
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    visibility: hidden;
+}
+
+.class-actions.show {
+    display: flex;
+    opacity: 1;
+    transform: translateX(-50%) translateY(5px);
+    visibility: visible;
+}
+
+.class-actions::before {
+    content: '';
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 8px;
+    background: white;
+    border-left: 1px solid rgba(255, 255, 255, 0.3);
+    border-top: 1px solid rgba(255, 255, 255, 0.3);
+    transform: translateX(-50%) rotate(45deg);
+}
+
+.act {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 26px;
+    height: 26px;
+    border: none;
+    border-radius: 5px;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: transparent;
+}
+
+.act:hover {
+    transform: scale(1.15);
+}
+
+.act.open {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: white;
+}
+
+.act.open:hover {
+    background: linear-gradient(135deg, #059669 0%, #047857 100%);
+}
+
+.act.del {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+    color: white;
+}
+
+.act.del:hover {
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+}
+
+.act i {
+    font-size: 11px;
+}
+
+.act span {
+    display: none;
+}
+
+/* تحسين التصميم للشاشات الصغيرة */
+@media (max-width: 768px) {
+    .class-actions {
+        bottom: -3px;
+        gap: 1px;
+        padding: 1px;
+    }
+    
+    .act {
+        width: 24px;
+        height: 24px;
+    }
+    
+    .act i {
+        font-size: 10px;
+    }
+}
+/* تحسين التصميم للشاشات الصغيرة */
+@media (max-width: 768px) {
+    .class-actions {
+        gap: 3px;
+        padding: 3px;
+    }
+    
+    .act {
+        width: 28px;
+        height: 28px;
+    }
+    
+    .act i {
+        font-size: 11px;
+    }
+}
+@media print {
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  
+  .app-footer, .toast, .toolbar-line, .top-scroll {
+    display: none !important;
+  }
+}
+   /* === إصلاح نظام التمرير === */
+.students-col {
+    overflow-y: auto;
+    height: 400px;
+}
+
+.table-area {
+    overflow: auto;
+    flex: 1;
+}
+
+.attendance {
+    min-width: max-content;
+}
+
+.stickyName {
+    position: sticky;
+    left: 0;
+    background: var(--surface);
+    z-index: 2;
+} 
+/* === تثبيت شريط الأيام وقائمة التلاميذ === */
+.attendance thead th {
+    position: sticky;
+    top: 0;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    z-index: 3;
+}
+
+.stickyName {
+    position: sticky;
+    left: 0;
+    background: var(--surface);
+    z-index: 2;
+}
+
+.attendance thead th.stickyName {
+    position: sticky;
+    top: 0;
+    left: 0;
+    z-index: 4;
+}
+/* === قائمة الأسماء الثابتة في الجدول === */
+.stickyName {
+    position: sticky;
+    left: 0;
+    background: var(--surface);
+    z-index: 2;
+    min-width: 150px;
+}
+
+.attendance thead th.stickyName {
+    position: sticky;
+    top: 0;
+    left: 0;
+    z-index: 4;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+}
+/* === تثبيت كامل للرأس والأسماء === */
+.table-area {
+    position: relative;
+    overflow: auto;
+    height: 500px;
+}
+
+.attendance {
+    position: relative;
+}
+
+.attendance thead {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.attendance thead th {
+    position: sticky;
+    top: 0;
+    background: #f8fafc;
+    z-index: 10;
+    border-bottom: 2px solid var(--border);
+}
+
+.attendance tbody th.stickyName,
+.attendance td.stickyName {
+    position: sticky;
+    left: 0;
+    background: white;
+    z-index: 5;
+    border-right: 2px solid var(--border);
+}
+
+.attendance thead th.stickyName {
+    position: sticky;
+    top: 0;
+    left: 0;
+    z-index: 15;
+    background: #f8fafc;
+}
+/* تثبيت صف الأيام + العمود الأول */
+table.attendance thead th{ position: sticky !important; top: 0; background:#f7fbff; z-index: 9; }
+table.attendance thead th.stickyName{ z-index:10 }
+table.attendance td.stickyName, table.attendance thead th.stickyName{ position: sticky !important; right: 0; background:#fff; }
+/* عمود التلاميذ */
+.students-col{width:220px;border-left:1px solid #eee;overflow:auto;background:#fafafa;flex-shrink:0;display:flex;flex-direction:column}
+.students-col .header{padding:8px;border-bottom:1px solid #eee;font-weight:700;background:#f6f8fc; color: #8B008B; font-family: Arial; font-size: 16px; font-weight: Akhbar MT;}
+.student-row{display:flex;justify-content:space-between;align-items:center;padding:6px 8px;border-bottom:1px solid #f1f1f1;font-size:13px}
+.student-row .name{display:flex;flex-direction:column;gap:2px}
+.student-row button{background:none;border:none;color:#d33;cursor:pointer}
+    </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سجل الغيابات للتلاميذ</title>
+    <meta name="theme-color" content="#6366f1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="سجل الغيابات">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="سجل الغيابات">
+    <link rel="manifest" href="./manifest.json">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    
+</head>
+<body>
+    <header>
+        <h1><i class="fa-solid fa-school"></i> سجل الغيابات الرقمي</h1>
+        <div class="header-left-actions">
+            <button class="contact-btn" id="contactBtn" title="اتصل بنا"><i class="fa-solid fa-phone"></i><span>اتصل بنا</span></button>
+            <button class="license-btn" id="licenseBtn" title="اضغط لتفعيل النسخة"><i class="fa-solid fa-id-card-clip"></i><span>التفعيل</span></button>
+            <button class="back-btn" id="backBtn" title="العودة"><i class="fa-solid fa-arrow-left"></i></button>
+        </div>
+        <div id="licensePanel">
+            <div id="licenseStatusText">جارٍ التحميل...</div>
+            <div style="margin-top:8px;font-size:12px;color:#555">نسخة تجريبية — تنتهي بعد مدة محددة.</div>
+            <button id="activateOpenBtn">للتفعيل اضغط هنا</button>
+        </div>
+    </header>
+
+    <div class="meta-panel">
+        <div class="meta-lines" id="metaLines"></div>
+        <div class="meta-actions">
+            <button class="btn" id="btnTeacher">تعديل البيانات</button>
+            <button class="btn secondary" id="btnClearTeacher">حذف البيانات</button>
+            <div class="info" style="margin-inline-start:8px">السنة: <input id="schoolYear" style="width:120px;padding:6px;border:1px solid #d7deea;border-radius:6px"/></div>
+        </div>
+    </div>
+
+    <div class="classes-row" id="classesRow"></div>
+
+    <div class="top-row" id="topRow">
+        <div class="circle-btn" id="btnImport" title="استيراد Excel"><i class="fa-solid fa-file-import"></i><small>استيراد</small></div>
+        <div class="circle-btn" id="btnAdd" title="إضافة تلميذ"><i class="fa-solid fa-user-plus"></i><small>إضافة</small></div>
+        <div class="circle-btn" id="btnClearMonth" title="حذف بيانات الشهر"><i class="fa-solid fa-trash"></i><small>حذف شهر</small></div>
+        <div class="circle-btn" id="btnClearStudents" title="حذف التلاميذ"><i class="fa-solid fa-user-xmark"></i><small>حذف تلاميذ</small></div>
+        <div class="circle-btn" id="btnHelp" title="كيفية الاستعمال"><i class="fa-solid fa-circle-question"></i><small>مساعدة</small></div>
+    </div>
+
+    <div class="months-wrap"><div class="months" id="monthsContainer"></div></div>
+
+    <div class="workdays" id="workdaysBar" style="display:none">
+        <span class="info-hint">اختر أيام العمل (غير المحددة = غير دراسي يُظلَّل تلقائيًا):</span>
+    </div>
+
+    <div class="top-scroll" id="topScroll"><div class="spacer"></div></div>
+
+    <div class="toolbar-line">
+        <button class="icon-btn" id="toggleStudentsBtn" title="إظهار/إخفاء قائمة التلاميذ">
+            <i class="fa-solid fa-users"></i><span>إظهار/إخفاء قائمة التلاميذ</span>
+        </button>
+        <button class="icon-btn" id="btnReportMonthly" title="تقرير شهري"><i class="fa-solid fa-file-lines"></i><span>تقرير شهري</span></button>
+        <button class="icon-btn" id="btnReportDaily" title="تقرير يومي"><i class="fa-solid fa-file-circle-check"></i><span>تقرير يومي</span></button>
+    </div>
+
+    <div class="main" id="mainArea" style="display:none">
+        <div class="grid-wrap">
+            <div class="students-col" id="studentsCol"><div class="header">التلاميذ</div></div>
+            <div class="table-area" id="tableArea"><table class="attendance" id="attendanceTable"></table></div>
+        </div>
+
+        <div style="width:min(100%,1200px);margin:6px auto 0;display:flex;gap:10px;align-items:center;font-size:12px">
+            <span style="display:inline-flex;align-items:center;gap:6px">
+                <i style="display:inline-block;width:14px;height:14px;background:#d9534f;border-radius:3px;border:1px solid #c64541"></i> يوم كامل
+            </span>
+            <span style="display:inline-flex;align-items:center;gap:6px">
+                <i style="display:inline-block;width:14px;height:14px;background:#ff8c42;border-radius:3px;border:1px solid #e27a37"></i> نصف يوم
+            </span>
+            <span style="display:inline-flex;align-items:center;gap:6px">
+                <i style="display:inline-block;width:14px;height:14px;background:#d7dee8;border-radius:3px;border:1px solid #cfd6df"></i> غير دراسي
+            </span>
+        </div>
+
+        <div style="display:flex;gap:12px;margin-top:8px;width:min(100%,1200px);margin-inline:auto">
+            <div class="stats" id="statsBox" style="flex:1"></div>
+            <div style="width:280px">
+                <div class="report-panel">
+                    <button id="btnReport" class="btn" disabled style="display:none">كتابة تقرير</button>
+                </div>
+            </div>
+        </div>
+        <div id="helpContent"></div>
+    </div>
+
+    <input type="file" id="fileInput" accept=".xls,.xlsx" style="display:none">
+    <div class="modal" id="modal"><div class="card" id="modalCard"></div></div>
+    <div class="toast" id="toast"></div>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.9.2/html2pdf.bundle.min.js"></script>
+    <script type="module">
+        // استيراد Firebase (نسخة الوِب)
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.4.0/firebase-app.js";
+import {
+  getFirestore, doc, setDoc, getDoc, collection, query, where, getDocs, updateDoc,
+  serverTimestamp, Timestamp
+} from "https://www.gstatic.com/firebasejs/12.4.0/firebase-firestore.js";
+
+// إعداد Firebase — استبدل القيم إن كان مشروعك مختلفًا
+const firebaseConfig = {
+  apiKey: "AIzaSyDnCkqhhrd87H5eUF6oJVz-VnHvkc-m5-o",
+  authDomain: "project-id-de497.firebaseapp.com",
+  projectId: "project-id-de497",
+  storageBucket: "project-id-de497.firebasestorage.app",
+  messagingSenderId: "127479118377",
+  appId: "1:127479118377:web:042643641b9afa2df27a38",
+  measurementId: "G-C7M880HRKD"
+};
+
+const app = initializeApp(firebaseConfig);
+const db  = getFirestore(app);
+
+// مدد الترخيص
+const TRIAL_DAYS   = 7;     // مدة التجريبية (30 يوم)
+const LICENSE_DAYS = 365;    // مدة التفعيل سنة
+
+// عناصر الواجهة
+const licenseBtn         = document.getElementById('licenseBtn');
+const licensePanel       = document.getElementById('licensePanel');
+const licenseStatusText  = document.getElementById('licenseStatusText');
+
+let _licenseStatus = 'جارٍ التحقق...';
+
+// --- بصمة جهاز مبسّطة ومستقرة ---
+async function computeFingerprint(){
+  try{
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    const fpStr = [
+      navigator.userAgent || '',
+      navigator.language || '',
+      screen.width + 'x' + screen.height,
+      String(screen.colorDepth || ''),
+      String(navigator.hardwareConcurrency || ''),
+      tz
+    ].join('|');
+    const enc = new TextEncoder().encode(fpStr);
+    const buf = await crypto.subtle.digest('SHA-256', enc);
+    const arr = Array.from(new Uint8Array(buf)).slice(0,16);
+    const hex = arr.map(b=>b.toString(16).padStart(2,'0')).join('');
+    return 'id-' + hex;
+  }catch(e){
+    return 'id-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,10);
+  }
+}
+async function getInstallationId(){
+  let id = localStorage.getItem('installationId');
+  if(!id){
+    id = await computeFingerprint();
+    localStorage.setItem('installationId', id);
+  }
+  return id;
+}
+
+function daysBetween(laterMs, earlierMs){ return Math.floor((laterMs - earlierMs)/(1000*60*60*24)); }
+
+// --- الخطوة 1: التحقق من الترخيص المخزن محلياً أولاً ---
+function checkLocalLicense() {
+    const localLicense = localStorage.getItem('local_license_status');
+    if (localLicense) {
+        try {
+            const data = JSON.parse(localLicense);
+            const nowMs = Date.now();
+            
+            // التحقق إذا الترخيص لا يزال سارياً
+            if (data.expiry && nowMs <= data.expiry) {
+                const left = daysBetween(data.expiry, nowMs);
+                updateLicenseStatus(`🔑 نسخة مفعلة — متبقٍ ${left} يومًا. `);
+                hideBlockingOverlay();
+                return true;
+            }
+            
+            // التحقق من الفترة التجريبية
+            if (data.trialStart && !data.activated) {
+                const elapsed = daysBetween(nowMs, data.trialStart);
+                if (elapsed < TRIAL_DAYS) {
+                    const left = TRIAL_DAYS - elapsed;
+                    updateLicenseStatus(`🧪 نسخة تجريبية — تبقّى ${left} يومًا. `);
+                    hideBlockingOverlay();
+                    return true;
+                }
+            }
+        } catch (e) {
+            console.error('خطأ في قراءة الترخيص المحلي:', e);
+            localStorage.removeItem('local_license_status');
+        }
+    }
+    return false;
+}
+
+// --- الخطوة 4: تحديث الترخيص المحلي عند الاتصال بالإنترنت ---
+function updateLocalLicenseOnConnect() {
+    window.addEventListener('online', () => {
+        console.log('تم الاتصال بالإنترنت - تحديث حالة الترخيص...');
+        checkLicense().catch(() => {
+            // تجاهل الأخطاء، الترخيص المحلي سيظل يعمل
+        });
+    });
+}
+
+// فتح/إغلاق لوحة الترخيص
+function toggleLicensePanel(){
+  if(!licensePanel) return;
+  if(licensePanel.style.display === 'block'){
+    licensePanel.style.display = 'none';
+  } else {
+    if(licenseStatusText) licenseStatusText.textContent = _licenseStatus || '';
+    licensePanel.style.display = 'block';
+  }
+}
+licenseBtn && licenseBtn.addEventListener('click', toggleLicensePanel);
+document.addEventListener('click', (e)=>{
+  if(!licensePanel) return;
+  const inBtn = licenseBtn && licenseBtn.contains(e.target);
+  const inPanel = licensePanel.contains(e.target);
+  if(!inBtn && !inPanel) licensePanel.style.display = 'none';
+});
+
+// نافذة إدخال كود التفعيل (ستُفتح أيضاً عند انتهاء النسخة التجريبية)
+function showActivationOverlay(){
+  if(document.getElementById('license-overlay')) return;
+  const overlay = document.createElement('div');
+  overlay.id = 'license-overlay';
+  overlay.style.cssText = `position:fixed; inset:0; background:rgba(0,0,0,.45); display:grid; place-items:center; z-index:2147483647;`;
+  const panel = document.createElement('div');
+  panel.style.cssText = `width:min(92vw,520px); background:#fff; border-radius:12px; padding:18px; box-shadow:0 10px 30px rgba(0,0,0,.25); direction:rtl; text-align:right; font-family:"Segoe UI", Tahoma, Arial, sans-serif;`;
+
+  panel.innerHTML = `
+    <h2 style="margin:0 0 8px 0;font-size:18px;">تفعيل النسخة</h2>
+    <p style="margin:0 0 6px 0;font-size:14px;"><strong>نسختك التجريبية انتهت أو بحاجة للتفعيل.</strong></p>
+    <p style="margin:0 0 12px 0;font-size:13px;">أدخل رمز التفعيل الذي حصلت عليه من البائع.</p>
+    <div style="margin:10px 0 6px 0;display:flex;gap:8px;">
+      <input id="activationInput" placeholder="أدخل رمز التفعيل" style="flex:1;padding:8px;border:1px solid #ccc;border-radius:6px;font-size:14px;" />
+      <button id="activateBtn" style="padding:8px 12px;border:none;border-radius:6px;background:#0d6efd;color:#fff;font-size:14px;cursor:pointer;">تفعيل</button>
+    </div>
+    <div id="activateResult" style="min-height:22px;color:#b00020;font-size:13px;margin-top:6px;"></div>
+    <div style="margin-top:15px; padding-top:15px; border-top:1px solid #eee;">
+      <p style="margin:0 0 10px 0; font-size:13px; text-align:center; color:#666;">اتصل   بنا للحصول على رمز التفعيل</p>
+      <div style="display:flex; gap:8px; justify-content:center;">
+        <button id="contactFacebook" style="background:#1877f2; color:white; border:none; padding:8px 12px; border-radius:6px; cursor:pointer; font-size:12px; display:flex; align-items:center; gap:4px;">
+          <i class="fa-brands fa-facebook-f"></i> فايسبوك
+        </button>
+        <button id="contactWhatsapp" style="background:#25d366; color:white; border:none; padding:8px 12px; border-radius:6px; cursor:pointer; font-size:12px; display:flex; align-items:center; gap:4px;">
+          <i class="fa-brands fa-whatsapp"></i> واتساب
+        </button>
+      </div>
+    </div>
+    <div style="text-align:left;margin-top:12px">
+      <button id="closeActOverlay" class="btn secondary">إغلاق</button>
+    </div>
+  `;
+  overlay.appendChild(panel);
+  document.body.appendChild(overlay);
+
+  const activationInput = panel.querySelector('#activationInput');
+  const activateBtn     = panel.querySelector('#activateBtn');
+  const activateResult  = panel.querySelector('#activateResult');
+  const closeBtn        = panel.querySelector('#closeActOverlay');
+
+  activateBtn.addEventListener('click', async ()=>{
+    const code = activationInput.value.trim();
+    if(!code){ activateResult.textContent = 'أدخل رمز التفعيل.'; return; }
+    activateResult.style.color = '#333';
+    activateResult.textContent = 'جارٍ التحقق من رمز التفعيل...';
+    try{
+      const ok = await activateWithCode(code);
+      if(ok){
+        activateResult.style.color = '#0a7d1b';
+        activateResult.textContent = 'نسخة مفعلة — جارٍ تحديث الحالة...';
+        setTimeout(()=>{ 
+          document.getElementById('license-overlay')?.remove(); 
+          hideBlockingOverlay();
+          checkLicense(); 
+        }, 800);
+      }else{
+        activateResult.style.color = '#b00020';
+        activateResult.textContent = 'رمز غير صالح أو مستخدم مسبقًا.';
+      }
+    }catch(e){
+      console.error(e);
+      activateResult.style.color = '#b00020';
+      activateResult.textContent = 'حدث خطأ أثناء التفعيل.';
+    }
+  });
+
+  closeBtn.addEventListener('click', ()=>{ 
+    // التحقق إذا الرخصة منتهية قبل الإغلاق
+    checkLicense().then(isValid => {
+      if (!isValid) {
+        // إذا الرخصة غير صالحة، نعيد عرض شاشة الحظر
+        showBlockingOverlay('انتهت مدة الترخيص. يرجى إدخال رمز التفعيل.');
+      }
+      overlay.remove();
+    });
+  });
+  // زر فايسبوك
+  const contactFacebook = panel.querySelector('#contactFacebook');
+  contactFacebook.addEventListener('click', () => {
+    window.open('https://www.facebook.com/profile.php?id=61582275444087', '_blank');
+  });
+
+  // زر واتساب
+  const contactWhatsapp = panel.querySelector('#contactWhatsapp');
+  contactWhatsapp.addEventListener('click', () => {
+    const message = 'مرحباً، أريد الحصول على رمز تفعيل للتطبيق';
+    const whatsappUrl = `https://wa.me/213797616382?text=${encodeURIComponent(message)}`;
+    window.open(whatsappUrl, '_blank');
+  });
+}
+// تحديث نص الحالة داخل اللوحة
+function updateLicenseStatus(msg){
+  _licenseStatus = msg || '';
+  if(licensePanel && licensePanel.style.display === 'block' && licenseStatusText){
+    licenseStatusText.textContent = _licenseStatus;
+  }
+}
+
+// --- الخطوة 2: فحص الحالة عند الإقلاع مع دعم Offline ---
+async function checkLicense(){
+  // أولاً: التحقق من الترخيص المحلي (يعمل أوفللاين)
+  if (await checkProtectedLicense()) {
+    return true;
+  }
+  
+  // ثانياً: إذا فشل المحلي، جرب الاتصال بالإنترنت
+  updateLicenseStatus('جارٍ التحقق من الحالة...');
+  try {
+    const inst = await getInstallationId();
+    const licRef = doc(db, 'licenses', inst);
+    const snap = await getDoc(licRef);
+    const nowMs = Date.now();
+
+    if(snap.exists()){
+      const data = snap.data();
+      if(data.activated && data.expiry){
+        const expiryMs = (data.expiry instanceof Timestamp) ? data.expiry.toMillis() : data.expiry;
+        if(nowMs <= expiryMs){
+          const left = daysBetween(expiryMs, nowMs);
+          updateLicenseStatus(`🔑 نسخة مفعلة — متبقٍ ${left} يومًا.`);
+          
+          // --- الخطوة 3: حفظ البيانات محلياً بعد التفعيل الناجح ---
+          const localData = {
+            expiry: expiryMs,
+            activated: true,
+            lastCheck: nowMs
+          };
+          localStorage.setItem('local_license_status', JSON.stringify(localData));
+          
+          hideBlockingOverlay();
+          return true;
+        } else {
+          blockApplicationCompletely('انتهت مدة التفعيل. الرجاء إدخال رمز تفعيل جديد للاستمرار.');
+          return false;
+        }
+      }
+      if(data.trialStart){
+        const trialStartMs = (data.trialStart instanceof Timestamp) ? data.trialStart.toMillis() : data.trialStart;
+        const elapsed = daysBetween(nowMs, trialStartMs);
+        if(elapsed < TRIAL_DAYS){
+          const left = TRIAL_DAYS - elapsed;
+          updateLicenseStatus(`🧪 نسخة تجريبية — تبقّى ${left} يومًا.`);
+          
+          // حفظ بيانات التجريب محلياً
+          const localData = {
+            trialStart: trialStartMs,
+            activated: false,
+            lastCheck: nowMs
+          };
+          localStorage.setItem('local_license_status', JSON.stringify(localData));
+          return true;
+        }else{
+          blockApplicationCompletely('انتهت النسخة التجريبية. يرجى تفعيل النسخة للاستمرار في الاستخدام.');
+          return false;
+        }
+      }
+    }
+    // إنشاء ترخيص تجريبي جديد
+    await setDoc(licRef, {
+      installationId: inst,
+      activated: false,
+      trialStart: serverTimestamp(),
+      createdAt: serverTimestamp()
+    }, { merge: true });
+
+    // حفظ التجريبي محلياً
+    const trialStartMs = nowMs;
+    const localData = {
+      trialStart: trialStartMs,
+      activated: false,
+      lastCheck: nowMs
+    };
+    localStorage.setItem('local_license_status', JSON.stringify(localData));
+
+    updateLicenseStatus(`🧪 بدأت النسخة التجريبية (${TRIAL_DAYS} يومًا).`);
+    hideBlockingOverlay();
+    return true;
+    
+  } catch (error) {
+    // إذا فشل الاتصال بالإنترنت
+    console.log('لا يوجد اتصال إنترنت - استخدام الترخيص المحلي');
+    if (!checkLocalLicense()) {
+      // إذا لا يوجد ترخيص محلي، افترض أن الرخصة منتهية
+      updateLicenseStatus('❌ لا يمكن التحقق من الترخيص - تأكد من الاتصال بالإنترنت');
+      showBlockingOverlay('لا يمكن التحقق من حالة الترخيص. يرجى الاتصال بالإنترنت والمحاولة مرة أخرى.');
+      return false;
+    }
+    return true; // الترخيص المحلي يعمل
+  }
+}
+
+// تفعيل برمز واحد-جهاز
+async function activateWithCode(code){
+  const q  = query(collection(db, 'activation_codes'), where('code', '==', code));
+  const qs = await getDocs(q);
+  if(qs.empty) return false;
+  const codeDoc = qs.docs[0];
+  const cd = codeDoc.data();
+  if(cd.used) return false;
+
+  const inst   = await getInstallationId();
+  const licRef = doc(db, 'licenses', inst);
+  const expiry = Date.now() + LICENSE_DAYS*24*60*60*1000;
+
+  await setDoc(licRef, {
+    installationId: inst,
+    activated: true,
+    activationCode: code,
+    activatedAt: serverTimestamp(),
+    expiry: Timestamp.fromMillis(expiry)
+  }, { merge: true });
+
+  await updateDoc(codeDoc.ref, { used: true, usedBy: inst, usedAt: serverTimestamp() });
+  
+  // --- الخطوة 3: حفظ البيانات محلياً بعد التفعيل الناجح ---
+  const localData = {
+    expiry: expiry,
+    activated: true,
+    lastCheck: Date.now()
+  };
+  localStorage.setItem('local_license_status', JSON.stringify(localData));
+  
+  return true;
+}
+
+document.addEventListener('openActivationOverlay', ()=>{ showActivationOverlay(); });
+// مفتاح التشفير الفريد للموقع
+const getEncryptionKey = () => {
+    return 'edu_attendance_' + window.location.hostname + '_2024';
+};
+// تهيئة النظام
+checkLicense().catch(err=>{
+  console.error(err);
+  updateLicenseStatus('خطأ في التحقق من الترخيص. راجع إعدادات Firebase/Firestore.');
+});
+
+// تفعيل تحديث الترخيص عند الاتصال بالإنترنت
+updateLocalLicenseOnConnect();
+// === نظام الحماية من إعادة تعيين الفترة التجريبية === //
+
+// تشفير البيانات
+function encryptLicenseData(data) {
+    try {
+        const key = getEncryptionKey();
+        const jsonString = JSON.stringify(data);
+        let encrypted = '';
+        for (let i = 0; i < jsonString.length; i++) {
+            encrypted += String.fromCharCode(jsonString.charCodeAt(i) ^ key.charCodeAt(i % key.length));
+        }
+        return btoa(encrypted);
+    } catch (e) {
+        console.error('خطأ في التشفير:', e);
+        return null;
+    }
+}
+
+// فك تشفير البيانات
+function decryptLicenseData(encryptedData) {
+    try {
+        const key = getEncryptionKey();
+        const decoded = atob(encryptedData);
+        let decrypted = '';
+        for (let i = 0; i < decoded.length; i++) {
+            decrypted += String.fromCharCode(decoded.charCodeAt(i) ^ key.charCodeAt(i % key.length));
+        }
+        return JSON.parse(decrypted);
+    } catch (e) {
+        console.error('خطأ في فك التشفير:', e);
+        return null;
+    }
+}
+
+// حفظ بيانات الترخيص مع الحماية
+function saveProtectedLicense(data) {
+    const protectedData = {
+        ...data,
+        firstInstall: data.firstInstall || Date.now(),
+        deviceId: data.deviceId || 'default',
+        lastCheck: Date.now(),
+        signature: Math.random().toString(36).substr(2, 12)
+    };
+    
+    const encrypted = encryptLicenseData(protectedData);
+    if (encrypted) {
+        // حفظ في مواقع متعددة
+        localStorage.setItem('edu_license_v2', encrypted);
+        localStorage.setItem('edu_backup_1', encrypted);
+        sessionStorage.setItem('edu_license_temp', encrypted);
+    }
+}
+
+// تحميل بيانات الترخيص المحمية
+function loadProtectedLicense() {
+    try {
+        // محاولة استرجاع من مواقع متعددة
+        const encrypted = localStorage.getItem('edu_license_v2') || 
+                         localStorage.getItem('edu_backup_1') ||
+                         sessionStorage.getItem('edu_license_temp');
+        
+        if (!encrypted) return null;
+        
+        const data = decryptLicenseData(encrypted);
+        if (!data || !data.firstInstall) return null;
+        
+        return data;
+    } catch (e) {
+        return null;
+    }
+}
+
+// التحقق من التلاعب بالوقت
+function checkTimeManipulation(installTime) {
+    const currentTime = Date.now();
+    const storedTime = localStorage.getItem('edu_time_check');
+    
+    if (storedTime) {
+        const timeDiff = currentTime - parseInt(storedTime);
+        // إذا تم إرجاع الوقت للخلف بأكثر من يوم
+        if (timeDiff < -86400000) {
+            return true;
+        }
+    }
+    
+    localStorage.setItem('edu_time_check', currentTime.toString());
+    return false;
+}
+// ===== دالة لحظر التطبيق بالكامل عند انتهاء الترخيص ===== //
+function blockApplicationCompletely(message) {
+    // إزالة كل محتوى الصفحة
+    document.body.innerHTML = '';
+    
+    // إنشاء واجهة حظر كاملة
+    const blockOverlay = document.createElement('div');
+    blockOverlay.style.cssText = `
+        position: fixed;
+        inset: 0;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 2147483647;
+        font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+        color: white;
+        text-align: center;
+        padding: 20px;
+    `;
+    
+    blockOverlay.innerHTML = `
+        <div style="background: rgba(255,255,255,0.1); padding: 30px; border-radius: 20px; backdrop-filter: blur(10px); max-width: 500px;">
+            <h1 style="font-size: 24px; margin-bottom: 20px;">⏰ انتهت مدة الترخيص</h1>
+            <p style="font-size: 16px; line-height: 1.6; margin-bottom: 25px;">${message}</p>
+            <p style="margin-bottom: 30px; font-size: 14px; opacity: 0.9;">
+                لتتمكن من استخدام التطبيق، يرجى تفعيل النسخة بالضغط على الزر أدناه
+            </p>
+            <button id="activateFromBlock" style="
+                background: #ff6b6b;
+                color: white;
+                border: none;
+                padding: 15px 30px;
+                border-radius: 10px;
+                font-size: 16px;
+                cursor: pointer;
+                font-weight: Akhbar MT;
+                margin-bottom: 15px;
+            ">تفعيل التطبيق الآن</button>
+            <div style="display: flex; gap: 10px; justify-content: center;">
+                <button onclick="window.open('https://www.facebook.com/profile.php?id=61582275444087', '_blank')" style="
+                    background: #1877f2;
+                    color: white;
+                    border: none;
+                    padding: 10px 20px;
+                    border-radius: 8px;
+                    cursor: pointer;
+                    display: flex;
+                    align-items: center;
+                    gap: 5px;
+                ">
+                    <i class="fa-brands fa-facebook-f"></i> فايسبوك
+                </button>
+                <button onclick="window.open('https://wa.me/213797616382', '_blank')" style="
+                    background: #25d366;
+                    color: white;
+                    border: none;
+                    padding: 10px 20px;
+                    border-radius: 8px;
+                    cursor: pointer;
+                    display: flex;
+                    align-items: center;
+                    gap: 5px;
+                ">
+                    <i class="fa-brands fa-whatsapp"></i> واتساب
+                </button>
+            </div>
+        </div>
+    `;
+    
+    document.body.appendChild(blockOverlay);
+    document.body.style.overflow = 'hidden';
+    
+    // منع أي تفاعل مع الصفحة
+    document.addEventListener('keydown', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+    });
+    
+    document.addEventListener('contextmenu', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+    });
+    
+    // زر التفعيل
+    document.getElementById('activateFromBlock').addEventListener('click', () => {
+        blockOverlay.remove();
+        document.body.style.overflow = '';
+        showActivationOverlay();
+    });
+}
+// === نظام محسّن للكشف عن التلاعب بالوقت === //
+function enhancedTimeManipulationCheck(installTime) {
+    const currentTime = Date.now();
+    const storedTime = localStorage.getItem('edu_time_check');
+    const firstInstall = localStorage.getItem('edu_first_install');
+    
+    // 1. التحقق من وجود تناقض في الوقت
+    if (storedTime && currentTime < parseInt(storedTime)) {
+        console.warn('تم اكتشاف إرجاع الوقت للخلف');
+        return true;
+    }
+    
+    // 2. التحقق من أن الوقت الحالي ليس قبل وقت التثبيت
+    if (firstInstall && currentTime < parseInt(firstInstall)) {
+        console.warn('الوقت الحالي قبل وقت التثبيت الأول');
+        return true;
+    }
+    
+    // 3. نظام العلامات الزمنية المتعددة
+    const timeMarkers = JSON.parse(localStorage.getItem('edu_time_markers') || '[]');
+    
+    // التحقق من التناقضات بين العلامات الزمنية
+    if (timeMarkers.length > 0) {
+        const lastMarker = timeMarkers[timeMarkers.length - 1];
+        
+        // إذا كان الوقت الحالي أقل من آخر علامة
+        if (currentTime < lastMarker.time) {
+            console.warn('تناقض في العلامات الزمنية');
+            return true;
+        }
+        
+        // التحقق من القفزات الزمنية الكبيرة غير المعقولة
+        const timeDiff = currentTime - lastMarker.time;
+        if (timeDiff > 86400000 * 7) { // أكثر من أسبوع
+            console.warn('قفزة زمنية كبيرة غير معقولة');
+            return true;
+        }
+    }
+    
+    // 4. تحديث العلامات الزمنية
+    timeMarkers.push({
+        time: currentTime,
+        date: new Date().toISOString()
+    });
+    
+    // الاحتفاظ بأخر 10 علامات فقط
+    if (timeMarkers.length > 10) {
+        timeMarkers.shift();
+    }
+    
+    localStorage.setItem('edu_time_markers', JSON.stringify(timeMarkers));
+    localStorage.setItem('edu_time_check', currentTime.toString());
+    
+    if (!firstInstall) {
+        localStorage.setItem('edu_first_install', currentTime.toString());
+    }
+    
+    return false;
+}
+// === التحقق الدوري من الترخيص === //
+async function periodicLicenseValidation() {
+    // التحقق كل 24 ساعة
+    const lastCheck = localStorage.getItem('edu_last_validation');
+    const now = Date.now();
+    
+    if (!lastCheck || (now - parseInt(lastCheck)) > 86400000) {
+        try {
+            const isValid = await validateLicenseWithServer();
+            if (!isValid) {
+                showBlockingOverlay('تم اكتشاف مشكلة في الترخيص. يرجى الاتصال بالدعم.');
+                return false;
+            }
+            localStorage.setItem('edu_last_validation', now.toString());
+        } catch (error) {
+            // في حالة عدم الاتصال، نعتمد على التحقق المحلي
+            console.log('لا يمكن الاتصال بالخادم للتحقق من الترخيص - الاعتماد على التحقق المحلي');
+        }
+    }
+    return true;
+}
+
+async function validateLicenseWithServer() {
+    try {
+        const installationId = await getInstallationId();
+        const licenseData = loadProtectedLicense();
+        
+        // إرسال طلب تحقق إلى الخادم
+        const response = await fetch('https://your-validation-server.com/validate', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                installationId: installationId,
+                licenseData: licenseData,
+                timestamp: Date.now()
+            })
+        });
+        
+        if (response.ok) {
+            const result = await response.json();
+            return result.valid === true;
+        }
+    } catch (error) {
+        // في حالة الخطأ، نعتبر الترخيص صالحاً مؤقتاً
+        console.error('خطأ في التحقق من الخادم:', error);
+    }
+    
+    return true; // افترض الصلاحية مؤقتاً في حالة الخطأ
+}
+// التحقق من الترخيص مع الحماية
+async function checkProtectedLicense() {
+    // أولاً: التحقق من البيانات المحمية
+    const protectedData = loadProtectedLicense();
+    
+    if (protectedData) {
+        const nowMs = Date.now();
+        const installTime = protectedData.firstInstall;
+        
+        // التحقق من التلاعب بالوقت (النظام المحسّن)
+        if (enhancedTimeManipulationCheck(installTime)) {
+            blockApplicationCompletely('تم اكتشاف محاولة تلاعب بالنظام. يرجى التحقق من تاريخ ووقت الجهاز.');
+            return false;
+        }  
+        
+        // حساب الأيام المنقضية منذ التثبيت الأول
+        const elapsedDays = Math.floor((nowMs - installTime) / (1000 * 60 * 60 * 24));
+        
+        if (protectedData.activated && protectedData.expiry) {
+            // ترخيص مفعل
+            if (nowMs <= protectedData.expiry) {
+                const left = daysBetween(protectedData.expiry, nowMs);
+                updateLicenseStatus(`🔑 نسخة مفعلة — متبقٍ ${left} يومًا.`);
+                return true;
+            } else {
+                blockApplicationCompletely('انتهت مدة التفعيل. الرجاء إدخال رمز تفعيل جديد للاستمرار.');
+                return false;
+            }
+        } else {
+            // فترة تجريبية
+            if (elapsedDays < TRIAL_DAYS) {
+                const left = TRIAL_DAYS - elapsedDays;
+                updateLicenseStatus(`🧪 نسخة تجريبية — تبقّى ${left} يومًا.`);
+                return true;
+            } else {
+                blockApplicationCompletely('انتهت النسخة التجريبية. يرجى تفعيل النسخة للاستمرار في الاستخدام.');
+                return false;
+            }
+        }
+    }
+    
+    // ثانياً: إذا لم توجد بيانات محمية، إنشاء تثبيت جديد
+    return await createNewInstallation();
+}
+// إنشاء تثبيت جديد
+async function createNewInstallation() {
+    const newInstallation = {
+        firstInstall: Date.now(),
+        activated: false,
+        deviceId: await getInstallationId(),
+        lastCheck: Date.now()
+    };
+    
+    saveProtectedLicense(newInstallation);
+    updateLicenseStatus(`🧪 بدأت النسخة التجريبية (${TRIAL_DAYS} يومًا).`);
+    return true;
+}
+
+// تعديل دالة التفعيل لحفظ البيانات المحمية
+async function activateWithCodeProtected(code) {
+    const success = await activateWithCode(code);
+    
+    if (success) {
+        // تحديث البيانات المحمية بعد التفعيل
+        const protectedData = loadProtectedLicense() || {};
+        protectedData.activated = true;
+        protectedData.expiry = Date.now() + LICENSE_DAYS * 24 * 60 * 60 * 1000;
+        protectedData.activationCode = code;
+        
+        saveProtectedLicense(protectedData);
+    }
+    
+    return success;
+}
+
+// === استبدال الاستدعاءات الأصلية === //
+
+// تحقق إضافي عند بدء التطبيق
+// === النظام النهائي للترخيص === //
+
+// تحقق صارم عند بدء التطبيق
+function enforceLicenseStrictly() {
+    checkProtectedLicense().then(isValid => {
+        if (!isValid) {
+            blockApplicationCompletely('الترخيص غير صالح. يرجى تفعيل النسخة.');
+        }
+    }).catch(err => {
+        console.error('خطأ في التحقق من الترخيص:', err);
+        blockApplicationCompletely('حدث خطأ في النظام. يرجى إعادة التحميل أو الاتصال بالدعم.');
+    });
+}
+
+// بدء النظام عند تحميل الصفحة
+document.addEventListener('DOMContentLoaded', enforceLicenseStrictly);
+// استدعاء التحقق الصارم عند التحميل
+document.addEventListener('DOMContentLoaded', enforceLicenseStrictly);
+
+// التحقق من الترخيص مع النظام المحسّن
+checkProtectedLicense()
+    .then(isValid => {
+        if (isValid) {
+            // بدء التحقق الدوري بعد تحميل الصفحة
+            setTimeout(() => {
+                periodicLicenseValidation();
+            }, 5000);
+        } else {
+            blockApplicationCompletely('الترخيص غير صالح. يرجى تفعيل النسخة.');
+        }
+    })
+    .catch(err => {
+        console.error('خطأ في التحقق من الترخيص:', err);
+        blockApplicationCompletely('حدث خطأ في النظام. يرجى إعادة التحميل أو الاتصال بالدعم.');
+    });
+    </script>
+    <script>
+// زر إظهار/إخفاء قائمة التلاميذ (الكود الأصلي)
+const toggleBtn = document.getElementById('toggleStudentsBtn');
+const studentsCol = document.getElementById('studentsCol');
+
+toggleBtn.addEventListener('click', () => {
+  const hidden = studentsCol.style.display === 'none';
+  studentsCol.style.display = hidden ? 'flex' : 'none';
+  toggleBtn.querySelector('i').className = hidden
+    ? 'fa-solid fa-users'
+    : 'fa-solid fa-user-slash';
+});
+</script>
+    <script>
+        (function(){
+  /* ===== الشهور ===== */
+  const months = [
+    {key:'sep',name:'سبتمبر',num:9,days:30,cls:'m-sep'},
+    {key:'oct',name:'أكتوبر',num:10,days:31,cls:'m-oct'},
+    {key:'nov',name:'نوفمبر',num:11,days:30,cls:'m-nov'},
+    {key:'dec',name:'ديسمبر',num:12,days:31,cls:'m-dec'},
+    {key:'jan',name:'جانفي',num:1,days:31,cls:'m-jan'},
+    {key:'feb',name:'فيفري',num:2,days:28,cls:'m-feb'},
+    {key:'mar',name:'مارس',num:3,days:31,cls:'m-mar'},
+    {key:'apr',name:'أفريل',num:4,days:30,cls:'m-apr'},
+    {key:'may',name:'ماي',num:5,days:31,cls:'m-may'}
+  ];
+
+  /* ===== الحالة ===== */
+  let students=[];
+  let gridStore={};
+  let currentMonth=null,currentYear=null;
+  const weekNames=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+
+  /* ===== DOM ===== */
+  const monthsContainer=document.getElementById('monthsContainer');
+  const mainArea=document.getElementById('mainArea');
+  const studentsCol=document.getElementById('studentsCol');
+  const attendanceTable=document.getElementById('attendanceTable');
+  const tableArea=document.getElementById('tableArea');
+  const statsBox=document.getElementById('statsBox');
+  const metaLines=document.getElementById('metaLines');
+  const workdaysBar=document.getElementById('workdaysBar');
+  const toastEl=document.getElementById('toast');
+  const topScroll=document.getElementById('topScroll');
+  const topSpacer=topScroll.querySelector('.spacer');
+  const classesRow=document.getElementById('classesRow');
+
+  /* ===== أدوات عامة ===== */
+  function uid(){return 'id'+Math.random().toString(36).slice(2,9);}
+  function isLeapYear(y){return ((y%4===0 && y%100!==0) || (y%400===0));}
+  function monthIndex(m){return m.num-1;}
+  function showToast(msg, ms=2200){
+    if(!toastEl) return; toastEl.textContent=msg; toastEl.style.display='block';
+    clearTimeout(showToast._t); showToast._t=setTimeout(()=>{toastEl.style.display='none';}, ms);
+  }
+
+  /* ===== مفاتيح التخزين ===== */
+  function loadMetaRaw(){
+    try{const r=localStorage.getItem('meta_info_v3'); return r?JSON.parse(r):null;}catch(e){return null;}
+  }
+  function getMetaDefault(){
+    return {school:'',classroom:'',subject:'',teacher:'',year:(new Date()).getFullYear(), role:'الأستاذ'};
+  }
+  function saveMeta(meta){localStorage.setItem('meta_info_v3', JSON.stringify(meta));}
+  function loadMeta(){
+    const r = loadMetaRaw() || getMetaDefault();
+    if(!('role' in r)) r.role='الأستاذ';
+    return r;
+  }
+  function getClassKey(meta=null){
+    const m = meta || loadMeta();
+    const inst=(m.school||'').trim();
+    const cls =(m.classroom||'').trim();
+    const key = (inst||cls)? `${inst}|${cls}` : 'default';
+    return key.replace(/\s+/g,'_');
+  }
+  function studentsKey(){ return 'students_list_'+getClassKey(); }
+  function monthStoreKey(m,y){ return 'attendance_'+getClassKey()+'__'+m.key+'_'+y; }
+
+  /* ===== قائمة الأقسام (لكل مؤسسة) ===== */
+  function classesKey(){
+    const m=loadMeta();
+    const skey=(m.school||'global').trim().replace(/\s+/g,'_');
+    return 'classes_list__'+skey;
+  }
+  function loadClasses(){
+    try{const r=localStorage.getItem(classesKey()); return r?JSON.parse(r):[];}
+    catch(e){return [];}
+  }
+  function saveClasses(arr){ localStorage.setItem(classesKey(), JSON.stringify(arr||[])); }
+  function ensureClassInList(name){
+    const n=(name||'').trim(); if(!n) return;
+    const list=loadClasses();
+    if(!list.includes(n)){ list.push(n); saveClasses(list); }
+  }
+  function removeClassFromList(name){
+    let list=loadClasses().filter(x=>x!==name);
+    saveClasses(list);
+  }
+
+  /* ===== تخزين التلاميذ/الشهر ===== */
+  function saveStudents(){ localStorage.setItem(studentsKey(), JSON.stringify(students)); }
+  function loadStudents(){
+    try{const r=localStorage.getItem(studentsKey()); students=r?JSON.parse(r):[];}
+    catch(e){students=[];}
+  }
+  function loadMonthData(m,y){
+    const r=localStorage.getItem(monthStoreKey(m,y));
+    gridStore[monthStoreKey(m,y)]=r?JSON.parse(r):{cells:{},holidayDays:{},autoHolidays:{},workdays:null};
+    if(!gridStore[monthStoreKey(m,y)].autoHolidays) gridStore[monthStoreKey(m,y)].autoHolidays={};
+  }
+  function saveMonthData(m,y){
+    localStorage.setItem(monthStoreKey(m,y), JSON.stringify(gridStore[monthStoreKey(m,y)]||{cells:{},holidayDays:{},autoHolidays:{}}));
+  }
+
+  /* ===== عطلة تلقائي ===== */
+  function recomputeAutoHolidays(){
+    if(!currentMonth) return;
+    const key=monthStoreKey(currentMonth,currentYear);
+    const data=gridStore[key]; if(!data) return;
+    const idx=monthIndex(currentMonth);
+    const wd=data.workdays || [true,true,true,true,true,false,false];
+    data.autoHolidays={};
+    for(let d=1; d<=currentMonth.days; d++){
+      const dow=new Date(currentYear, idx, d).getDay();
+      if(!wd[dow]) data.autoHolidays[d]='غير دراسي (خارج أيام العمل)';
+    }
+  }
+
+  /* ===== أدوات خلايا ===== */
+  function getMonthKeyObj(){ return monthStoreKey(currentMonth,currentYear); }
+  function getCell(cellKey){ const k=getMonthKeyObj(); return (gridStore[k].cells||{})[cellKey]||null; }
+  function setCell(cellKey, v, reason=''){
+    const k=getMonthKeyObj();
+    if(!gridStore[k].cells) gridStore[k].cells={};
+    if(v===0) delete gridStore[k].cells[cellKey];
+    else gridStore[k].cells[cellKey]={v,reason};
+    saveMonthData(currentMonth,currentYear);
+  }
+  function cycleMark(v){ if(!v) return 1; if(v===1) return 2; return 0; }
+  function addReasonPrompt(prev=''){ const r=prompt('سبب الغياب (اختياري):', prev||''); if(r===null) return null; return r.trim(); }
+  function roleLabel(){ const r=loadMeta().role||'الأستاذ'; return r; }
+
+  /* ===== شارة البيانات ===== */
+  function renderMetaLines(meta){
+    metaLines.innerHTML='';
+    const chips=[{icon:'fa-landmark',text:'وزارة التربية الوطنية'}];
+    if(meta.school)    chips.push({icon:'fa-school-flag',text:meta.school});
+    if(meta.classroom) chips.push({icon:'fa-people-roof',text:meta.classroom});
+    if(meta.subject)   chips.push({icon:'fa-book',text:meta.subject});
+    if(meta.teacher)   chips.push({icon:'fa-user-tie',text:`${meta.role||'الأستاذ'}: ${meta.teacher}`});
+    chips.forEach(c=>{
+      const d=document.createElement('div');
+      d.className='meta-chip'; d.innerHTML=`<i class="fa-solid ${c.icon}"></i><span>${c.text}</span>`;
+      metaLines.appendChild(d);
+    });
+    document.getElementById('schoolYear').value = meta.year || (new Date()).getFullYear();
+    if(meta.classroom) ensureClassInList(meta.classroom);
+    renderClassesRow();
+  }
+
+  /* ===== الأشهر ===== */
+  function renderMonths(){
+    monthsContainer.innerHTML='';
+    months.forEach(m=>{
+      const b=document.createElement('button');
+      b.className=`month-btn`; b.textContent=m.name;
+      b.addEventListener('click',()=>openMonth(m));
+      monthsContainer.appendChild(b);
+    });
+  }
+
+  /* ===== شريط أيام العمل ===== */
+  /* ===== شريط أيام العمل كأيقونات ===== */
+/* ===== شريط أيام العمل كأيقونات ===== */
+function renderWorkdaysBar() {
+    workdaysBar.innerHTML = `
+        <div class="workdays-header">
+            <i class="fa-solid fa-calendar-check"></i>
+            <span>اختر أيام العمل</span>
+        </div>
+    `;
+    
+    const key = getMonthKeyObj();
+    const wd = (gridStore[key] && gridStore[key].workdays) ?? [true, true, true, true, true, false, false];
+    if (!gridStore[key]) gridStore[key] = { cells: {}, holidayDays: {}, autoHolidays: {}, workdays: wd };
+    gridStore[key].workdays = wd;
+
+    const daysConfig = [
+        { key: 'sun', name: 'الأحد', short: 'أحد', },
+        { key: 'mon', name: 'الاثنين', short: 'اثنين',  },
+        { key: 'tue', name: 'الثلاثاء', short: 'ثلاثاء',  },
+        { key: 'wed', name: 'الأربعاء', short: 'أربعاء', },
+        { key: 'thu', name: 'الخميس', short: 'خميس',  },
+        { key: 'fri', name: 'الجمعة', short: 'جمعة',  },
+        { key: 'sat', name: 'السبت', short: 'سبت',  }
+    ];
+
+    daysConfig.forEach((day, i) => {
+        const icon = document.createElement('div');
+        icon.className = `workday-icon workday-${day.key} ${wd[i] ? 'active' : ''}`;
+        icon.title = `${day.name} - ${wd[i] ? 'يوم دراسي' : 'غير دراسي'}`;
+        icon.innerHTML = `
+            <i class="fa-solid ${day.icon}"></i>
+            <span>${day.short}</span>
+            <small>${wd[i] ? '✔' : '✗'}</small>
+        `;
+        
+        icon.addEventListener('click', () => {
+            gridStore[key].workdays[i] = !gridStore[key].workdays[i];
+            icon.classList.toggle('active');
+            icon.title = `${day.name} - ${gridStore[key].workdays[i] ? 'يوم دراسي' : 'غير دراسي'}`;
+            icon.querySelector('small').textContent = gridStore[key].workdays[i] ? '✔' : '✗';
+            
+            recomputeAutoHolidays();
+            saveMonthData(currentMonth, currentYear);
+            renderAttendance();
+            
+            showToast(`${day.name} أصبح ${gridStore[key].workdays[i] ? 'يومًا دراسيًا' : 'غير دراسي'}`);
+        });
+
+        workdaysBar.appendChild(icon);
+    });
+    
+    workdaysBar.style.display = 'flex';
+}
+  /* ===== مزامنة التمرير ===== */
+  (function syncVerticalScroll(){
+    let lock=false;
+    studentsCol.addEventListener('scroll', ()=>{ if(lock) return; lock=true; tableArea.scrollTop = studentsCol.scrollTop; lock=false; }, {passive:true});
+    tableArea.addEventListener('scroll', ()=>{ if(lock) return; lock=true; studentsCol.scrollTop = tableArea.scrollTop; lock=false; }, {passive:true});
+  })();
+  function syncTopScroll(){
+    topSpacer.style.width = attendanceTable.scrollWidth + 'px';
+    topScroll.scrollLeft = tableArea.scrollLeft;
+  }
+  tableArea.addEventListener('scroll', ()=>{ topScroll.scrollLeft = tableArea.scrollLeft; }, {passive:true});
+  topScroll.addEventListener('scroll', ()=>{ tableArea.scrollLeft = topScroll.scrollLeft; }, {passive:true});
+  window.addEventListener('resize', syncTopScroll);
+
+/* ===== أيقونات الأقسام ===== */
+function closeAllClassMenus() { 
+    document.querySelectorAll('.class-actions').forEach(a => {
+        a.style.display = 'none';
+        a.style.visibility = 'hidden';
+        a.classList.remove('show');
+    });
+}
+function renderClassesRow(){
+    const list = loadClasses();
+    classesRow.innerHTML = '';
+    if(list.length === 0) return;
+    
+    list.forEach(name => {
+        const wrapper = document.createElement('div'); 
+        wrapper.className = 'class-item';
+        
+        const el = document.createElement('div'); 
+        el.className = 'class-rect'; 
+        el.title = 'إدارة القسم';
+        el.innerHTML = `<div class="class-name-in">${name}</div>`;
+        
+        const actions = document.createElement('div'); 
+        actions.className = 'class-actions';
+        actions.innerHTML = `
+            <button class="act open" title="إظهار/فتح"><i class="fa-solid fa-eye"></i></button>
+            <button class="act del" title="حذف القسم"><i class="fa-solid fa-trash"></i></button>
+        `;
+        
+        el.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            const isVisible = actions.style.display === 'flex';
+            
+            // إغلاق جميع القوائم أولاً
+            closeAllClassMenus();
+            
+            // إذا لم تكن القائمة ظاهرة، إظهارها
+            if (!isVisible) {
+                actions.style.display = 'flex';
+                actions.style.visibility = 'visible';
+                actions.classList.add('show');
+            }
+        });
+        
+        el.addEventListener('dblclick', (ev) => {
+            ev.stopPropagation();
+            closeAllClassMenus();
+            openClass(name);
+        });
+        
+        actions.querySelector('.act.open').addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            closeAllClassMenus();
+            openClass(name);
+        });
+        
+        actions.querySelector('.act.del').addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            closeAllClassMenus();
+            confirmDeleteClass(name);
+        });
+
+        wrapper.appendChild(el); 
+        wrapper.appendChild(actions); 
+        classesRow.appendChild(wrapper);
+    });
+    
+    // إغلاق القوائم عند النقر خارجها
+    document.addEventListener('click', function docClose(ev) { 
+        if (classesRow && !classesRow.contains(ev.target)) {
+            closeAllClassMenus();
+        }
+    });
+}
+function openClass(name){
+    const m=loadMeta(); m.classroom=name; saveMeta(m); renderMetaLines(m); loadStudents();
+    if(currentMonth){ loadMonthData(currentMonth,currentYear); renderAttendance(); }
+    showToast('تم فتح القسم: '+name);
+}
+function confirmDeleteClass(name){
+  openModal(`<h3>حذف القسم نهائيا</h3>
+    <p style="color:#d32f2f;font-weight:Akhbar MT">⚠️ تحذير: سيتم حذف القسم <strong>${name}</strong> نهائياً مع جميع بياناته!</p>
+    <p>سيتم حذف:
+      <br>• القسم من الشريط
+      <br>• قائمة التلاميذ
+      <br>• جميع سجلات الغياب
+    </p>
+    <div style="text-align:left;margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" id="confirmClassDel" style="background:#dc2626">حذف نهائي</button>
+      <button class="btn secondary" id="cancelClassDel">إلغاء</button>
+    </div>`);
+  
+  document.getElementById('confirmClassDel').addEventListener('click',()=>{
+    const meta=loadMeta(); 
+    
+    // 1. حذف القسم من القائمة
+    removeClassFromList(name);
+    
+    // 2. حذف جميع بيانات القسم من localStorage
+    const classKey = getClassKey({school: meta.school, classroom: name});
+    
+    // حذف قائمة التلاميذ
+    localStorage.removeItem('students_list_' + classKey);
+    
+    // حذف جميع بيانات الشهور
+    months.forEach(m => {
+      for(let year = currentYear - 2; year <= currentYear + 2; year++) {
+        localStorage.removeItem('attendance_' + classKey + '__' + m.key + '_' + year);
+      }
+    });
+    
+    // 3. إذا كان القسم مفتوحاً حالياً، تنظيف الواجهة
+    if((meta.classroom||'')===name){ 
+      meta.classroom=''; 
+      saveMeta(meta); 
+      renderMetaLines(meta); 
+      students = []; // تفريغ قائمة التلاميذ
+      renderStudentsList(); 
+      if(currentMonth) renderAttendance(); 
+    }
+    
+    renderClassesRow();
+    showToast('تم حذف القسم وكل بياناته نهائياً'); 
+    closeModal();
+  });
+  
+  document.getElementById('cancelClassDel').addEventListener('click',closeModal);
+}
+
+/* ===== الطلاب ===== */
+function renderStudentsList(){
+    studentsCol.innerHTML = '<div class="header">التلاميذ</div>';
+    
+    if(students.length === 0){
+        const p = document.createElement('div'); 
+        p.className = 'no-students-message';
+        p.textContent = 'قائمة التلاميذ فارغة — استورد من Excel أو أضف يدوياً';
+        studentsCol.appendChild(p); 
+        return;
+    }
+    
+    students.forEach(s => {
+        const row = document.createElement('div'); 
+        row.className = 'student-row';
+        row.dataset.id = s.id;
+        
+        const nameDiv = document.createElement('div'); 
+        nameDiv.className = 'student-name';
+        nameDiv.innerHTML = `<strong>${s.first}</strong><span>${s.last}</span>`;
+        
+        const actions = document.createElement('div');
+        actions.className = 'student-actions';
+        
+        const del = document.createElement('button'); 
+        del.className = 'student-delete-btn';
+        del.title = 'حذف';
+        del.innerHTML = '<i class="fa-solid fa-trash"></i>';
+        del.addEventListener('click', (e) => {
+            e.stopPropagation();
+            removeStudent(s.id);
+        });
+        
+        actions.appendChild(del); 
+        row.appendChild(nameDiv); 
+        row.appendChild(actions); 
+        studentsCol.appendChild(row);
+    });
+}
+
+function addStudentModal(){
+    openModal(`<h3>إضافة تلميذ</h3>
+      <div class="form-row"><input id="newFirst" placeholder="الاسم" autocomplete="off"><input id="newLast" placeholder="اللقب" autocomplete="off"></div>
+      <div style="text-align:left"><button class="btn" id="confirmAddBtn">إضافة</button> <button class="btn secondary" id="cancelAddBtn">إلغاء</button></div>`);
+    document.getElementById('confirmAddBtn').addEventListener('click',confirmAddStudent);
+    document.getElementById('cancelAddBtn').addEventListener('click',closeModal);
+}
+
+function confirmAddStudent(){
+    const f=document.getElementById('newFirst').value?.trim(), l=document.getElementById('newLast').value?.trim();
+    if(!f||!l){showToast('أدخل الاسم واللقب');return;}
+    students.push({id:uid(),first:f,last:l}); saveStudents(); renderStudentsList(); closeModal(); if(currentMonth) renderAttendance();
+}
+
+function removeStudent(id){
+    if(!confirm('هل تريد حذف هذا التلميذ؟')) return;
+    students = students.filter(x => x.id !== id); 
+    saveStudents(); 
+    renderStudentsList();
+    if(currentMonth){
+        const key = getMonthKeyObj();
+        if(gridStore[key] && gridStore[key].cells){
+            Object.keys(gridStore[key].cells).forEach(k => {
+                if(k.startsWith(id+'-')) delete gridStore[key].cells[k];
+            });
+            saveMonthData(currentMonth, currentYear); 
+            renderAttendance();
+        }
+    }
+    showToast('تم حذف التلميذ');
+}
+
+function clearStudents(){
+  openModal(`
+    <h3>حذف جميع التلاميذ</h3>
+    <p style="color:#d32f2f;font-weight:bold;margin-bottom:15px;">⚠️ تحذير: سيتم حذف جميع التلاميذ نهائياً!</p>
+    <p>هل أنت متأكد من أنك تريد حذف جميع التلاميذ؟</p>
+    <div style="text-align:center;margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn" id="confirmClearStudents" style="background:#dc2626;color:white;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:700">
+        <i class="fa-solid fa-trash"></i> نعم، احذف الجميع
+      </button>
+      <button class="btn secondary" id="cancelClearStudents" style="background:#eef2f8;color:#0f172a;border:1px solid #dbe4f2;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:700">
+        <i class="fa-solid fa-xmark"></i> إلغاء
+      </button>
+    </div>
+  `);
+  
+  document.getElementById('confirmClearStudents').addEventListener('click',()=>{
+    students=[]; saveStudents(); renderStudentsList(); renderAttendance();
+    showToast('تم حذف جميع التلاميذ');
+    closeModal();
+  });
+  
+  document.getElementById('cancelClearStudents').addEventListener('click',closeModal);
+}
+/* ===== استيراد Excel ===== */
+function handleFile(e){
+    const f=e.target.files[0]; if(!f) return;
+    const reader=new FileReader();
+    reader.onload=function(ev){
+      const data=new Uint8Array(ev.target.result);
+      const wb=XLSX.read(data,{type:'array'});
+      const firstSheet=wb.Sheets[wb.SheetNames[0]];
+      const arr=XLSX.utils.sheet_to_json(firstSheet,{header:1});
+      const imported=[];
+      arr.forEach(row=>{
+        const first=(row[0]||'').toString().trim();
+        const last =(row[1]||'').toString().trim();
+        if(first&&last) imported.push({id:uid(),first,last});
+      });
+      if(imported.length===0){showToast('الملف يجب أن يحتوي على عمودين: الاسم ثم اللقب.');return;}
+      students=imported; saveStudents(); renderStudentsList(); closeModal(); showToast('تم استيراد '+imported.length+' تلميذ'); if(currentMonth) renderAttendance();
+    };
+    reader.readAsArrayBuffer(f); e.target.value='';
+}
+  /* ===== فتح شهر ===== */
+  function openMonth(m){
+    currentMonth=m;
+    currentYear=Number(document.getElementById('schoolYear').value)||(new Date()).getFullYear();
+    const feb=months.find(x=>x.key==='feb'); feb.days=isLeapYear(currentYear)?29:28;
+    loadMonthData(m,currentYear);
+    recomputeAutoHolidays();
+    mainArea.style.display='flex';
+    renderWorkdaysBar();
+    renderAttendance();
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  /* ===== الجدول ===== */
+  function renderAttendance(){
+    attendanceTable.innerHTML='';
+    if(!currentMonth) return;
+
+    recomputeAutoHolidays();
+    const key=getMonthKeyObj();
+    gridStore[key] = gridStore[key] || {cells:{},holidayDays:{},autoHolidays:{},workdays:null};
+
+    // thead
+    const thead=document.createElement('thead');
+    const headerRow=document.createElement('tr');
+    const nameTh=document.createElement('th'); nameTh.className='stickyName'; nameTh.textContent='اسم \\ لقب';
+    headerRow.appendChild(nameTh);
+    for(let d=1; d<=currentMonth.days; d++){
+      const th=document.createElement('th'); th.dataset.day=d; th.style.cursor='pointer';
+      const manualReason = gridStore[key].holidayDays?.[d] || '';
+      th.innerHTML = `<div>${d}</div>${manualReason?`<span class="col-note" title="${manualReason}">${manualReason}</span>`:''}`;
+      th.title='نقرة لكتابة/إلغاء وصف يوم غير دراسي (مثال: عيد)';
+      th.addEventListener('click',()=>toggleHolidayHeaderClick(d));
+      headerRow.appendChild(th);
+    }
+    thead.appendChild(headerRow); attendanceTable.appendChild(thead);
+
+    // tbody
+    const tbody=document.createElement('tbody');
+    const data=gridStore[key];
+    students.forEach(s=>{
+      const tr=document.createElement('tr');
+      const tdName=document.createElement('td'); tdName.className='stickyName';
+      tdName.innerHTML=`<strong>${s.first}</strong><div style="font-size:12px;color:#666">${s.last}</div>`;
+      tr.appendChild(tdName);
+
+      for(let d=1; d<=currentMonth.days; d++){
+        const td=document.createElement('td'); td.dataset.day=d; td.dataset.id=s.id;
+        const cellKey=s.id+'-'+d;
+        const manualHoliday = data.holidayDays && data.holidayDays[d];
+        const autoHoliday   = data.autoHolidays && data.autoHolidays[d];
+        const isHoliday = !!(manualHoliday || autoHoliday);
+
+        if(isHoliday){ td.classList.add('holiday'); td.title= manualHoliday? ('غير دراسي — '+manualHoliday) : 'غير دراسي'; }
+        else{
+          const cell = data.cells[cellKey];
+          if(cell){
+            if(cell.v===1){ td.classList.add('half'); td.title = cell.reason ? ('نصف يوم — سبب: ' + cell.reason) : 'نصف يوم'; }
+            else if(cell.v===2){ td.classList.add('full'); td.title = cell.reason ? ('يوم كامل — سبب: ' + cell.reason) : 'يوم كامل'; }
+            if(cell.reason){
+              const r=document.createElement('div'); r.className='badge-reason'; r.textContent=cell.reason; td.appendChild(r);
+            }
+          }
+        }
+
+        let longPressTimer=null;
+        td.addEventListener('click',()=>{
+          if(isHoliday){ showToast('هذا يوم غير دراسي'); return; }
+          const cell = getCell(cellKey);
+          const next = cycleMark(cell?.v||0);
+          setCell(cellKey, next, cell?.reason||''); renderAttendance();
+        });
+        td.addEventListener('contextmenu',(ev)=>{
+          ev.preventDefault(); if(isHoliday){ showToast('هذا يوم غير دراسي'); return; }
+          const cell = getCell(cellKey);
+          const reason = addReasonPrompt(cell?.reason||''); if(reason===null) return;
+          const v = cell?.v || 1; setCell(cellKey, v, reason); renderAttendance();
+        });
+        td.addEventListener('pointerdown',()=>{
+          if(isHoliday) return;
+          longPressTimer=setTimeout(()=>{
+            const cell = getCell(cellKey);
+            const reason = addReasonPrompt(cell?.reason||'');
+            if(reason!==null){ const v=cell?.v||1; setCell(cellKey, v, reason); renderAttendance(); }
+          }, 550);
+        });
+        td.addEventListener('pointerup', ()=> clearTimeout(longPressTimer));
+        td.addEventListener('pointerleave', ()=> clearTimeout(longPressTimer));
+
+        tr.appendChild(td);
+      }
+      tbody.appendChild(tr);
+    });
+    attendanceTable.appendChild(tbody);
+
+    Object.keys(data.autoHolidays||{}).map(Number).forEach(d=>{
+      const th=attendanceTable.querySelector(`thead th[data-day="${d}"]`);
+      if(th && !th.querySelector('.col-note')){
+        const span=document.createElement('span');
+        span.className='col-note'; span.textContent='غير دراسي';
+        th.appendChild(span);
+      }
+    });
+
+    computeStats();
+    syncTopScroll();
+    setTimeout(initSyncScroll, 100);
+  }
+  /* === نظام التمرير المتزامن المحسن === */
+function initSyncScroll() {
+    let lock = false;
+    
+    studentsCol.addEventListener('scroll', function() {
+        if (lock) return;
+        lock = true;
+        tableArea.scrollTop = studentsCol.scrollTop;
+        setTimeout(() => { lock = false; }, 10);
+    });
+    
+    tableArea.addEventListener('scroll', function() {
+        if (lock) return;
+        lock = true;
+        studentsCol.scrollTop = tableArea.scrollTop;
+        setTimeout(() => { lock = false; }, 10);
+    });
+}
+
+  /* ===== إحصائيات ===== */
+  function computeStats(){
+    try{
+      if(!currentMonth) return;
+
+      const key = getMonthKeyObj();
+      const data = gridStore[key] || {cells:{},holidayDays:{},autoHolidays:{}};      
+      const totalHolidays = Object.keys(data.holidayDays||{}).length + Object.keys(data.autoHolidays||{}).length;
+      const workDays = currentMonth.days - totalHolidays;
+      const halfDays = workDays * 2;
+
+      const totalStudents = students.length;
+      const totalSlots = halfDays * totalStudents;
+
+      let absenceSum = 0;
+      const perStudentHalf = {};
+      students.forEach(function(s){ perStudentHalf[s.id] = 0; });
+
+      Object.keys(data.cells||{}).forEach(function(k){
+        var v = data.cells[k].v || 0;
+        absenceSum += v;
+        var sid = k.split('-')[0];
+        perStudentHalf[sid] = (perStudentHalf[sid] || 0) + v;
+      });
+
+      var pctAbs = (totalSlots===0) ? 0 : Math.round((absenceSum/totalSlots)*10000)/100;
+
+      var ranking = students
+        .map(function(s){ return {name: (s.first + ' ' + s.last), halves: (perStudentHalf[s.id] || 0)}; })
+        .sort(function(a,b){ return b.halves - a.halves; })
+        .filter(function(x){ return x.halves > 0; })
+        .slice(0,10);
+
+      var rankingText = ranking.length
+        ? ranking.map(function(r){ return r.name + ' (' + (r.halves/2).toFixed(1) + ' يوم)'; }).join('، ')
+        : 'لا يوجد';
+
+      statsBox.innerHTML =
+        '<div>عدد الأيام غير الدراسية (عطل): <strong>'+totalHolidays+'</strong></div>' +
+        '<div>الأيام الدراسية: <strong>'+workDays+'</strong> — أنصاف الأيام: <strong>'+halfDays+'</strong></div>' +
+        '<div>عدد التلاميذ: <strong>'+totalStudents+'</strong></div>' +
+        '<div>إجمالي الأنصاف الممكنة (× عدد التلاميذ): <strong>'+totalSlots+'</strong></div>' +
+        '<div>مجموع الغيابات (نصف=1، يوم=2): <strong>'+absenceSum+'</strong></div>' +
+        '<div>نسبة الغياب: <strong>'+pctAbs+'%</strong></div>' +
+        '<div style="margin-top:8px;font-weight:700">الأكثر غيابًا:</div>' +
+        '<div>'+rankingText+'</div>';
+    }catch(err){
+      console.error('computeStats error:', err);
+      if (statsBox) statsBox.textContent = '';
+    }
+  }
+
+  /* ===== تقرير شهري (المُحسّن) ===== */
+  function openReportMonthly(){
+  if(!currentMonth) {
+    openModal(`
+      <h3>تنبيه</h3>
+      <p style="text-align:center; margin:20px 0;">⚠️ يرجى اختيار شهر أولاً</p>
+      <div style="text-align:center;">
+        <button class="btn" id="closeAlertBtn" style="background:#0d6efd;color:white;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:700">
+          موافق
+        </button>
+      </div>
+    `);
+    
+    // إضافة حدث النقر للزر بعد فتح النافذة
+    setTimeout(() => {
+      document.getElementById('closeAlertBtn').addEventListener('click', closeModal);
+    }, 100);
+    
+    return;
+  }
+
+    const key=getMonthKeyObj();
+    const data=gridStore[key]||{cells:{},holidayDays:{},autoHolidays:{},workdays:null};
+
+    const totalHolidays = Object.keys(data.holidayDays||{}).length + Object.keys(data.autoHolidays||{}).length;
+    const workDays = currentMonth.days - totalHolidays;
+    const halfDays = workDays * 2;
+    const totalStudents = students.length;
+    const totalSlots = halfDays * totalStudents;
+
+    const daysIsStudy = {};
+    for(let d=1; d<=currentMonth.days; d++){
+      daysIsStudy[d] = !(data.holidayDays?.[d] || data.autoHolidays?.[d]);
+    }
+
+    let absenceSum = 0;
+    const perStudentHalves = {};
+    students.forEach(s => { perStudentHalves[s.id] = 0; });
+
+    Object.keys(data.cells||{}).forEach(k=>{
+      const v = data.cells[k].v || 0;
+      absenceSum += v;
+      const sid = k.split('-')[0];
+      perStudentHalves[sid] = (perStudentHalves[sid] || 0) + v;
+    });
+
+    const pctAbs = totalSlots===0 ? 0 : Math.round((absenceSum/totalSlots)*10000)/100;
+
+    function hasThreeConsecutiveFullDays(studentId){
+      let streak=0;
+      for(let d=1; d<=currentMonth.days; d++){
+        if(!daysIsStudy[d]){ streak=0; continue; }
+        const cell = data.cells?.[studentId+'-'+d];
+        const isFull = (cell && cell.v===2);
+        if(isFull){ streak++; if(streak>=3) return true; }
+        else{ streak=0; }
+      }
+      return false;
+    }
+
+    const threeConsecutiveList = students
+      .filter(s=>hasThreeConsecutiveFullDays(s.id))
+      .map(s=>`${s.first} ${s.last}`);
+
+    const students4Plus = students
+      .map(s => ({
+        name: `${s.first} ${s.last}`,
+        days: (perStudentHalves[s.id] || 0) / 2
+      }))
+      .filter(x => x.days >= 4)
+      .sort((a,b) => b.days - a.days);
+
+    const meta=loadMeta();
+    const signLabel = (meta.role==='مشرف') ? 'إمضاء المشرف' : 'إمضاء الأستاذ';
+
+    const headerBlock = `
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <div style="font-weight:800">وزارة التربية الوطنية</div>
+        <div style="font-weight:800">السنة الدراسية: ${currentYear}</div>
+      </div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:8px">
+        ${meta.school?`<div>المؤسسة: <strong>${meta.school}</strong></div>`:''}
+        ${meta.classroom?`<div>القسم: <strong>${meta.classroom}</strong></div>`:''}
+        ${meta.subject?`<div>المادة: <strong>${meta.subject}</strong></div>`:''}
+        ${meta.teacher?`<div>${meta.role}: <strong>${meta.teacher}</strong></div>`:''}
+      </div>
+      <hr style="border:none;border-top:2px solid #222;margin:8px 0 12px">
+    `;
+
+    const title = `<div style="text-align:center;margin:8px 0 14px;font-weight:900;font-size:18pt">تقرير الغياب الشهري لشهر ${currentMonth.name} ${currentYear}</div>`;
+    const opening = `<p style="margin:0 0 10px 0">يشرفني إعلامكم بأن نسبة غياب شهر <strong>${currentMonth.name}</strong> لقسم السنة <strong>${meta.classroom || ''}</strong> ما نسبته <strong>${pctAbs}%</strong>.</p>`;
+    const blockThree = threeConsecutiveList.length ? `
+      <p style="margin:10px 0 4px 0">التلاميذ الذين سجلوا غيابًا لثلاثة أيام متتالية:</p>
+      <ul style="margin:0 0 10px 0; padding-inline-start:22px">
+        ${threeConsecutiveList.map(n=>`<li>${n}</li>`).join('')}
+      </ul>` : '';
+
+    const blockFour = students4Plus.length ? `
+      <p style="margin:10px 0 4px 0">التلاميذ الذين سجلوا غيابًا لأربعة أيام أو أكثر (مع عدد الأيام):</p>
+      <table style="width:100%;border-collapse:collapse;margin:0 0 10px 0;font-size:14px">
+        <thead>
+          <tr>
+            <th style="text-align:right;border:1px solid #ddd;padding:6px 8px">الاسم</th>
+            <th style="text-align:center;border:1px solid #ddd;padding:6px 8px">عدد الأيام</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${students4Plus.map(r => `
+            <tr>
+              <td style="border:1px solid #ddd;padding:6px 8px">${r.name}</td>
+              <td style="border:1px solid #ddd;padding:6px 8px;text-align:center">${r.days.toFixed(1)}</td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    ` : '';
+
+    const closing = `
+      <p style="margin:12px 0 18px 0">تقبلوا منا فائق التقدير.</p>
+      <div style="display:flex;justify-content:space-between;margin-top:12px">
+        <div>${signLabel}</div><div>إمضاء المدير</div>
+      </div>
+      <div style="text-align:left;margin-top:10px">التاريخ: ${new Date().toLocaleDateString('ar-DZ')}</div>
+    `;
+
+    const reportHtml = `
+      <div id="reportDoc" dir="rtl"
+           style="padding:22mm 18mm;background:#fff;color:#000;text-align:right;
+                  font-family:'DecoType Thuluth Variants','DecoType Thuluth','Traditional Arabic',serif;
+                  font-size:14pt;line-height:1.9">
+        ${headerBlock}${title}${opening}${blockThree}${blockFour}${closing}
+      </div>
+    `;
+
+    openReportModal(reportHtml, `تقرير-شهري-${currentMonth.name}-${currentYear}.pdf`, `تقرير غياب شهري - ${currentMonth.name} ${currentYear}`);
+  }
+
+  /* ===== تقرير يومي ===== */
+function openReportDaily(){
+  if(!currentMonth) {
+    openModal(`
+      <h3>تنبيه</h3>
+      <p style="text-align:center; margin:20px 0;">⚠️ يرجى اختيار شهر أولاً</p>
+      <div style="text-align:center;">
+        <button class="btn" id="closeDailyAlertBtn" style="background:#0d6efd;color:white;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:700">
+          موافق
+        </button>
+      </div>
+    `);
+    
+    // إضافة حدث النقر للزر بعد فتح النافذة
+    setTimeout(() => {
+      document.getElementById('closeDailyAlertBtn').addEventListener('click', closeModal);
+    }, 100);
+    
+    return;
+  }
+
+  // نافذة إدخال مخصصة بدلاً من prompt الافتراضي
+  openModal(`
+    <h3>تقرير يومي</h3>
+    <p style="margin-bottom:15px;">أدخل تاريخ اليوم (من 1 إلى ${currentMonth.days}):</p>
+    <div class="form-row">
+      <input type="number" id="dayInput" placeholder="أدخل رقم اليوم" min="1" max="${currentMonth.days}" style="text-align:center;font-size:16px;padding:12px;">
+    </div>
+    <div style="text-align:center;margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn" id="confirmDayBtn" style="background:#0d6efd;color:white;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:700">
+        <i class="fa-solid fa-check"></i> تأكيد
+      </button>
+      <button class="btn secondary" id="cancelDayBtn" style="background:#eef2f8;color:#0f172a;border:1px solid #dbe4f2;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:700">
+        <i class="fa-solid fa-xmark"></i> إلغاء
+      </button>
+    </div>
+  `);
+
+  // تركيز على حقل الإدخال
+  setTimeout(() => {
+    document.getElementById('dayInput').focus();
+  }, 100);
+
+  // حدث التأكيد
+  document.getElementById('confirmDayBtn').addEventListener('click', function() {
+    const dayInput = document.getElementById('dayInput');
+    const d = Number(dayInput.value);
+    
+    if(!d || d < 1 || d > currentMonth.days){
+      showToast('رقم اليوم غير صالح'); 
+      return;
+    }
+    
+    closeModal();
+    generateDailyReport(d); // استدعاء الدالة المنفصلة للتقرير
+  });
+
+  // حدث الإلغاء
+  document.getElementById('cancelDayBtn').addEventListener('click', closeModal);
+
+  // السماح بالضغط على Enter
+  document.getElementById('dayInput').addEventListener('keypress', function(e) {
+    if(e.key === 'Enter') {
+      document.getElementById('confirmDayBtn').click();
+    }
+  });
+}
+
+// دالة منفصلة لتوليد التقرير
+function generateDailyReport(d) {
+  const key=getMonthKeyObj();
+  const data=gridStore[key]||{cells:{},holidayDays:{},autoHolidays:{},workdays:null};
+
+  const isHoliday = !!(data.holidayDays?.[d] || data.autoHolidays?.[d]);
+  const totalStudents = students.length;
+  const totalSlots = isHoliday ? 0 : totalStudents * 2;
+
+  let absenceSum=0, listItems=[];
+  if(!isHoliday){
+    students.forEach(s=>{
+      const cell = data.cells?.[s.id+'-'+d];
+      if(cell && cell.v>0){
+        absenceSum += cell.v;
+        const label = (cell.v===2)?'يوم كامل':'نصف يوم';
+        const reason = cell.reason? ` — سبب: ${cell.reason}` : '';
+        listItems.push(`<li>${s.first} ${s.last}: ${label}${reason}</li>`);
+      }
+    });
+  }
+  const pctAbs = totalSlots===0?0: Math.round((absenceSum/totalSlots)*10000)/100;
+  const meta=loadMeta();
+  const signLabel = meta.role==='مشرف' ? 'إمضاء المشرف' : 'إمضاء الأستاذ';
+
+  const headerBlock = `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <div style="font-weight:800">وزارة التربية الوطنية</div>
+      <div style="font-weight:800">السنة الدراسية: ${currentYear}</div>
+    </div>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;margin-bottom:8px">
+      ${meta.school?`<div>المؤسسة: <strong>${meta.school}</strong></div>`:''}
+      ${meta.classroom?`<div>القسم: <strong>${meta.classroom}</strong></div>`:''}
+      ${meta.subject?`<div>المادة: <strong>${meta.subject}</strong></div>`:''}
+      ${meta.teacher?`<div>${meta.role}: <strong>${meta.teacher}</strong></div>`:''}
+    </div>
+    <hr style="border:none;border-top:2px solid #222;margin:8px 0 12px">
+  `;
+  
+  const title = `<div style="text-align:center;margin:8px 0 14px;font-weight:900;font-size:18pt">تقرير الغياب اليومي ليوم ${d} ${currentMonth.name} ${currentYear}</div>`;
+  const opening = isHoliday
+    ? `<p style="margin:0 0 10px 0"><strong>تنبيه:</strong> هذا اليوم غير دراسي.</p>`
+    : `<p style="margin:0 0 10px 0">يشرفني إعلامكم بأن نسبة الغياب لهذا اليوم بلغت <strong>${pctAbs}%</strong>.</p>`;
+
+  const listBlock = (!isHoliday && listItems.length)
+    ? `<p style="margin:10px 0 4px 0">قائمة الغائبين:</p><ul style="margin:0 0 10px 0; padding-inline-start:22px">${listItems.join('')}</ul>`
+    : (!isHoliday ? `<p style="margin:10px 0 4px 0">لا توجد غيابات مسجلة.</p>` : '');
+
+  const closing = `
+    <p style="margin:12px 0 18px 0">تقبلوا منا فائق التقدير.</p>
+    <div style="display:flex;justify-content:space-between;margin-top:12px">
+      <div>${signLabel}</div><div>إمضاء المدير</div>
+    </div>
+    <div style="text-align:left;margin-top:10px">التاريخ: ${new Date().toLocaleDateString('ar-DZ')}</div>
+  `;
+  
+  const reportHtml = `
+    <div id="reportDoc" dir="rtl"
+         style="padding:22mm 18mm;background:#fff;color:#000;text-align:right;
+                font-family:'DecoType Thuluth Variants','DecoType Thuluth','Traditional Arabic',serif;
+                font-size:14pt;line-height:1.9">
+      ${headerBlock}${title}${opening}${listBlock}${closing}
+    </div>
+  `;
+  
+  openModal(`<div style="max-height:75vh;overflow:auto">${reportHtml}</div>
+    <div style="text-align:center;margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn" id="printBtn" style="background:#0d6efd;color:white;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:700">
+        <i class="fa-solid fa-print"></i> طباعة
+      </button>
+      <button class="btn" id="pdfBtn" style="background:#198754;color:white;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:700">
+        <i class="fa-solid fa-download"></i> حفظ PDF
+      </button>
+      <button class="btn" id="emailBtn" style="background:#6f42c1;color:white;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:700">
+        <i class="fa-solid fa-envelope"></i> إرسال بالبريد
+      </button>
+      <button class="btn secondary" id="closeReportBtn" style="background:#eef2f8;color:#0f172a;border:1px solid #dbe4f2;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:700">
+        إغلاق
+      </button>
+    </div>`);
+    
+  document.getElementById('printBtn').addEventListener('click',()=>{
+    const el=document.getElementById('reportDoc');
+    const w=window.open('','_blank');
+    w.document.write('<html><head><meta charset="utf-8"><title>تقرير</title><style>@page{size:A4;margin:15mm} body{font-size:14pt;line-height:1.9;font-family:"DecoType Thuluth Variants","DecoType Naskh","Traditional Arabic",serif}</style></head><body dir="rtl" style="text-align:right">'+el.innerHTML+'</body></html>');
+    w.document.close(); w.focus(); w.print();
+  });
+  
+  document.getElementById('pdfBtn').addEventListener('click',()=>{
+    const el=document.getElementById('reportDoc');
+    const opt={margin:0.59, filename:`تقرير-يومي-${currentMonth.name}-${d}-${currentYear}.pdf`, image:{type:'jpeg',quality:0.98}, html2canvas:{scale:2}, jsPDF:{unit:'in',format:'a4',orientation:'portrait'}};
+    html2pdf().set(opt).from(el).save();
+  });
+  
+document.getElementById('emailBtn').addEventListener('click',()=>{
+  const meta = loadMeta();
+  const key = getMonthKeyObj();
+  const data = gridStore[key] || {cells:{},holidayDays:{},autoHolidays:{},workdays:null};
+  const isHoliday = !!(data.holidayDays?.[d] || data.autoHolidays?.[d]);
+  const totalStudents = students.length;
+  const totalSlots = isHoliday ? 0 : totalStudents * 2;
+
+  let absenceSum = 0;
+  const listItems = [];
+  
+  if(!isHoliday){
+    students.forEach(s=>{
+      const cell = data.cells?.[s.id+'-'+d];
+      if(cell && cell.v>0){
+        absenceSum += cell.v;
+        const label = (cell.v===2)?'يوم كامل':'نصف يوم';
+        const reason = cell.reason? ` - سبب: ${cell.reason}` : '';
+        listItems.push(`${s.first} ${s.last}: ${label}${reason}`);
+      }
+    });
+  }
+  
+  const pctAbs = totalSlots===0?0: Math.round((absenceSum/totalSlots)*10000)/100;
+
+  const reportBody = `
+تقرير الغياب اليومي
+وزارة التربية الوطنية
+السنة الدراسية: ${currentYear}
+
+${meta.school ? `المؤسسة: ${meta.school}` : ''}
+${meta.classroom ? `القسم: ${meta.classroom}` : ''}
+${meta.subject ? `المادة: ${meta.subject}` : ''}
+${meta.teacher ? `${meta.role}: ${meta.teacher}` : ''}
+
+تقرير الغياب اليومي ليوم ${d} ${currentMonth.name} ${currentYear}
+
+${isHoliday 
+  ? '📅 هذا اليوم غير دراسي' 
+  : `📊 إحصائيات اليوم:
+• نسبة الغياب: ${pctAbs}%
+• عدد التلاميذ: ${totalStudents}
+• عدد الغيابات: ${absenceSum} (من أصل ${totalSlots} ممكن)
+`
+}
+
+${(!isHoliday && listItems.length) 
+  ? `📝 قائمة الغائبين:\n${listItems.join('\n')}` 
+  : (!isHoliday ? '✅ لا توجد غيابات مسجلة لهذا اليوم' : '')
+}
+
+${isHoliday ? '' : `\nملاحظة: النسبة تحسب على أساس (نصف يوم = 1، يوم كامل = 2)`}
+
+تقبلوا منا فائق التقدير.
+
+${meta.role==='مشرف' ? 'إمضاء المشرف' : 'إمضاء الأستاذ'}
+إمضاء المدير
+
+التاريخ: ${new Date().toLocaleDateString('ar-DZ')}
+  `.trim();
+
+  const subject = "تقرير غياب يومي - " + d + " " + currentMonth.name + " " + currentYear;
+  window.location.href = "mailto:?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(reportBody);
+});
+  document.getElementById('closeReportBtn').addEventListener('click',closeModal);
+}
+  /* ===== نافذة تقرير عامة ===== */
+  function openReportModal(reportHtml, fileName, mailSubject){
+  openModal(`<div style="max-height:75vh;overflow:auto">${reportHtml}</div>
+    <div style="text-align:center;margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn" id="printBtn" style="background:#0d6efd;color:white;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:700">
+        <i class="fa-solid fa-print"></i> طباعة
+      </button>
+      <button class="btn" id="pdfBtn" style="background:#198754;color:white;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:700">
+        <i class="fa-solid fa-download"></i> حفظ PDF
+      </button>
+      <button class="btn" id="emailBtn" style="background:#6f42c1;color:white;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:700">
+        <i class="fa-solid fa-envelope"></i> إرسال بالبريد
+      </button>
+      <button class="btn secondary" id="closeReportBtn" style="background:#eef2f8;color:#0f172a;border:1px solid #dbe4f2;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:700">
+        إغلاق
+      </button>
+    </div>`);
+  
+  document.getElementById('printBtn').addEventListener('click',()=>{
+    const el=document.getElementById('reportDoc');
+    const w=window.open('','_blank');
+    w.document.write('<html><head><meta charset="utf-8"><title>تقرير</title><style>@page{size:A4;margin:15mm} body{font-size:14pt;line-height:1.9;font-family:"DecoType Thuluth Variants","DecoType Thuluth","Traditional Arabic",serif}</style></head><body dir="rtl" style="text-align:right">'+el.innerHTML+'</body></html>');
+    w.document.close(); w.focus(); w.print();
+  });
+  
+  document.getElementById('emailBtn').addEventListener('click',()=>{
+  const meta = loadMeta();
+  
+  // إعادة حساب الإحصائيات للتقرير
+  const key = getMonthKeyObj();
+  const data = gridStore[key] || {cells:{},holidayDays:{},autoHolidays:{},workdays:null};
+  const totalHolidays = Object.keys(data.holidayDays||{}).length + Object.keys(data.autoHolidays||{}).length;
+  const workDays = currentMonth.days - totalHolidays;
+  const totalStudents = students.length;
+  
+  let absenceSum = 0;
+  const perStudentHalves = {};
+  students.forEach(s => { perStudentHalves[s.id] = 0; });
+  
+  Object.keys(data.cells||{}).forEach(k=>{
+    const v = data.cells[k].v || 0;
+    absenceSum += v;
+    const sid = k.split('-')[0];
+    perStudentHalves[sid] = (perStudentHalves[sid] || 0) + v;
+  });
+  
+  const pctAbs = (totalStudents * workDays * 2) === 0 ? 0 : Math.round((absenceSum/(totalStudents * workDays * 2))*10000)/100;
+  
+  // التلاميذ الذين غابوا 4 أيام أو أكثر
+  const students4Plus = students
+    .map(s => ({ name: `${s.first} ${s.last}`, days: (perStudentHalves[s.id] || 0) / 2 }))
+    .filter(x => x.days >= 4)
+    .sort((a,b) => b.days - a.days);
+  
+  // التلاميذ الذين غابوا 3 أيام متتالية
+  function hasThreeConsecutiveFullDays(studentId){
+    let streak=0;
+    const daysIsStudy = {};
+    for(let d=1; d<=currentMonth.days; d++){
+      daysIsStudy[d] = !(data.holidayDays?.[d] || data.autoHolidays?.[d]);
+    }
+    
+    for(let d=1; d<=currentMonth.days; d++){
+      if(!daysIsStudy[d]){ streak=0; continue; }
+      const cell = data.cells?.[studentId+'-'+d];
+      const isFull = (cell && cell.v===2);
+      if(isFull){ streak++; if(streak>=3) return true; }
+      else{ streak=0; }
+    }
+    return false;
+  }
+  
+  const threeConsecutiveList = students
+    .filter(s=>hasThreeConsecutiveFullDays(s.id))
+    .map(s=>`${s.first} ${s.last}`);
+  
+  // بناء نص التقرير الكامل
+  const reportBody = `
+تقرير الغياب الشهري
+وزارة التربية الوطنية
+السنة الدراسية: ${currentYear}
+
+${meta.school ? `المؤسسة: ${meta.school}` : ''}
+${meta.classroom ? `القسم: ${meta.classroom}` : ''}
+${meta.subject ? `المادة: ${meta.subject}` : ''}
+${meta.teacher ? `${meta.role}: ${meta.teacher}` : ''}
+
+تقرير الغياب الشهري لشهر ${currentMonth.name} ${currentYear}
+
+إحصائيات الغياب:
+• عدد الأيام الدراسية: ${workDays}
+• عدد التلاميذ: ${totalStudents}
+• نسبة الغياب: ${pctAbs}%
+
+${threeConsecutiveList.length ? 
+`التلاميذ الذين غابوا 3 أيام متتالية:
+${threeConsecutiveList.join('، ')}` : ''
+}
+
+${students4Plus.length ? 
+`التلاميذ الذين غابوا 4 أيام أو أكثر:
+${students4Plus.map(s => `${s.name} (${s.days.toFixed(1)} يوم)`).join('، ')}` : ''
+}
+
+تقبلوا منا فائق التقدير.
+
+${meta.role==='مشرف' ? 'إمضاء المشرف' : 'إمضاء الأستاذ'}
+إمضاء المدير
+
+التاريخ: ${new Date().toLocaleDateString('ar-DZ')}
+  `.trim();
+
+  const subject = "تقرير غياب شهري - " + currentMonth.name + " " + currentYear;
+  
+  window.location.href = "mailto:?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(reportBody);
+});
+  document.getElementById('closeReportBtn').addEventListener('click',closeModal);
+}
+
+  /* ===== Modal عام ===== */
+  function openModal(html){document.getElementById('modalCard').innerHTML=html;document.getElementById('modal').style.display='flex';}
+  function closeModal(){document.getElementById('modal').style.display='none';document.getElementById('modalCard').innerHTML='';}
+
+  /* ===== مسح شهر ===== */
+function clearCurrentMonthData(){
+  if(!currentMonth) return showToast('اختر شهراً أولاً');
+  
+  openModal(`
+    <h3>حذف بيانات الشهر</h3>
+    <p style="color:#d32f2f;font-weight:bold;margin-bottom:15px;">⚠️ تحذير: سيتم حذف جميع بيانات شهر ${currentMonth.name}!</p>
+    <p>هل أنت متأكد من أنك تريد حذف جميع سجلات الغياب لهذا الشهر؟</p>
+    <div style="text-align:center;margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn" id="confirmClearMonth" style="background:#dc2626;color:white;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:700">
+        <i class="fa-solid fa-trash"></i> نعم، احذف البيانات
+      </button>
+      <button class="btn secondary" id="cancelClearMonth" style="background:#eef2f8;color:#0f172a;border:1px solid #dbe4f2;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:700">
+        <i class="fa-solid fa-xmark"></i> إلغاء
+      </button>
+    </div>
+  `);
+  
+  document.getElementById('confirmClearMonth').addEventListener('click',()=>{
+    const wk = gridStore[monthStoreKey(currentMonth,currentYear)]?.workdays || null;
+    localStorage.removeItem(monthStoreKey(currentMonth,currentYear));
+    gridStore[monthStoreKey(currentMonth,currentYear)]={cells:{},holidayDays:{},autoHolidays:{},workdays:wk};
+    renderAttendance();
+    showToast('تم حذف بيانات الشهر');
+    closeModal();
+  });
+  
+  document.getElementById('cancelClearMonth').addEventListener('click',closeModal);
+}
+  /* ===== نافذة البيانات (أستاذ/مشرف) ===== */
+  function openTeacherModal(current){
+    const cur=current||loadMeta();
+    const role = cur.role || 'الأستاذ';
+    openModal(`<h3>بيانات ${role==='مشرف'?'المشرف':'الأستاذ'}</h3>
+      <div class="form-row">
+        <label style="display:flex;align-items:center;gap:8px">
+          <span>الدور:</span>
+          <select id="roleSel">
+            <option value="الأستاذ" ${role==='الأستاذ'?'selected':''}>الأستاذ</option>
+            <option value="المشرف" ${role==='المشرف'?'selected':''}>المشرف</option>
+          </select>
+        </label>
+      </div>
+      <div class="form-row"><input id="school" placeholder="اسم المؤسسة" value="${cur.school||''}" autocomplete="off"></div>
+      <div class="form-row"><input id="classroom" placeholder="اسم القسم" value="${cur.classroom||''}" autocomplete="off"></div>
+      <div class="form-row"><input id="subject" placeholder="اسم المادة" value="${cur.subject||''}" autocomplete="off"></div>
+      <div class="form-row"><input id="teacher" placeholder="اسم ${role==='المشرف'?'المشرف':'الأستاذ'}" value="${cur.teacher||''}" autocomplete="off"></div>
+      <div class="form-row"><input id="yearIn" placeholder="السنة" value="${(cur.year||new Date().getFullYear())}" autocomplete="off"></div>
+      <div style="text-align:left">
+        <button class="btn" id="saveMetaBtn">حفظ</button>
+        <button class="btn secondary" id="cancelMetaBtn">إلغاء</button>
+      </div>`);
+    document.getElementById('saveMetaBtn').addEventListener('click',()=>{
+      const meta={
+        role:document.getElementById('roleSel').value,
+        school:document.getElementById('school').value.trim(),
+        classroom:document.getElementById('classroom').value.trim(),
+        subject:document.getElementById('subject').value.trim(),
+        teacher:document.getElementById('teacher').value.trim(),
+        year:Number(document.getElementById('yearIn').value)||new Date().getFullYear()
+      };
+      saveMeta(meta);
+      if(meta.classroom) ensureClassInList(meta.classroom);
+      renderMetaLines(meta);
+      loadStudents(); renderStudentsList();
+      if(currentMonth){ loadMonthData(currentMonth,currentYear); renderAttendance(); }
+      closeModal();
+    });
+    document.getElementById('cancelMetaBtn').addEventListener('click',closeModal);
+  }
+
+  /* ===== التهيئة ===== */
+  function init(){
+    renderMonths();
+    const meta=loadMeta(); renderMetaLines(meta);
+    loadStudents(); renderStudentsList();
+
+    document.getElementById('btnImport').addEventListener('click',()=>document.getElementById('fileInput').click());
+    document.getElementById('fileInput').addEventListener('change',handleFile);
+    document.getElementById('btnAdd').addEventListener('click',addStudentModal);
+    document.getElementById('btnClearStudents').addEventListener('click',clearStudents);
+    document.getElementById('btnClearMonth').addEventListener('click',clearCurrentMonthData);
+
+    document.getElementById('btnHelp').addEventListener('click',()=>openModal(`
+      <h3>كيفية الاستعمال</h3>
+      <div style="line-height:1.8">
+        <div><strong>تسجيل الغياب:</strong> انقر للتبديل: فارغ ↔ نصف ↔ يوم. زرّ يمين/ضغط مطوّل لإضافة السبب.</div>
+        <hr>
+        <div><strong>الأيام غير الدراسية:</strong> اضغط على رقم اليوم في رأس الجدول، واكتب وصفًا (مثل: عيد) ليظهر أعلى العمود ويتحوّل اليوم لغير دراسي.</div>
+        <hr>
+        <div><strong>إدارة الأقسام</strong></div>
+        <ul style="margin:6px 0 0 0; padding-inline-start:18px">
+          <li>اكتب اسم القسم واحفظ — سيظهر كأيقونة مستطيلة بالأعلى.</li>
+          <li>نقرة واحدة: تظهر قائمة صغيرة فوق الأيقونة (إظهار/حذف). نقرتان: يفتح القسم مباشرة.</li>
+        </ul>
+        <hr>
+        <div style="background:#fff7e6;border:1px solid #ffe0b2;border-radius:8px;padding:10px;line-height:1.9">
+          <p style="margin:0 0 6px 0"><strong>تنبيه مهم:</strong> هذا التطبيق جُهِّز بجهدٍ كبير ليخدمكم على أفضل وجه. أذكّركم بحديث النبي ﷺ: «من غشّنا فليس منا». أرجو عدم سرقته أو محاولة اختراقه؛ فإني خصمُ من يفعل ذلك يوم القيامة. ومن استعمله بغير إذن أو دون دفع حقّه فلن يكون في حلٍّ مني.</p>
+          <p style="margin:0">الاستعمال بغير حق يقتل الإبداع ويمنع تطوير مثل هذه الأدوات. بدعمك المشروع، تضمن استمراره وتطوره — جزاك الله خيرًا.</p>
+        </div>
+      </div>
+      <div style="text-align:left;margin-top:10px">
+        <button class="btn" onclick="document.getElementById('modal').style.display='none'">إغلاق</button>
+      </div>
+    `));
+
+    document.getElementById('btnTeacher').addEventListener('click',()=>openTeacherModal(meta));
+document.getElementById('btnClearTeacher').addEventListener('click',()=>{
+  openModal(`
+    <h3>حذف بيانات ${roleLabel()}</h3>
+    <p style="color:#d32f2f;font-weight:bold;margin-bottom:15px;">⚠️ تحذير: سيتم حذف جميع بيانات ${roleLabel()}!</p>
+    <p>سيتم حذف:
+      <br>• اسم المؤسسة
+      <br>• اسم القسم  
+      <br>• اسم المادة
+      <br>• اسم ${roleLabel()}
+    </p>
+    <div style="text-align:center;margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn" id="confirmClearTeacher" style="background:#dc2626;color:white;border:none;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:700">
+        <i class="fa-solid fa-trash"></i> نعم، احذف البيانات
+      </button>
+      <button class="btn secondary" id="cancelClearTeacher" style="background:#eef2f8;color:#0f172a;border:1px solid #dbe4f2;padding:10px 20px;border-radius:8px;cursor:pointer;font-weight:700">
+        <i class="fa-solid fa-xmark"></i> إلغاء
+      </button>
+    </div>
+  `);
+  
+  document.getElementById('confirmClearTeacher').addEventListener('click',()=>{
+    const y = Number(document.getElementById('schoolYear').value)||new Date().getFullYear();
+    const cleared={school:'',classroom:'',subject:'',teacher:'',year:y,role:'الأستاذ'};
+    saveMeta(cleared); renderMetaLines(cleared);
+    loadStudents(); renderStudentsList();
+    if(currentMonth) renderAttendance();
+    showToast('تم حذف بيانات ' + roleLabel());
+    closeModal();
+  });
+  
+  document.getElementById('cancelClearTeacher').addEventListener('click',closeModal);
+});
+    document.getElementById('btnReportMonthly').addEventListener('click',openReportMonthly);
+    document.getElementById('btnReportDaily').addEventListener('click',openReportDaily);
+
+    document.getElementById('backBtn').addEventListener('click',()=>{document.getElementById('mainArea').style.display='none';});
+    document.getElementById('schoolYear').value=(new Date()).getFullYear();
+    // زر فتح نافذة التفعيل من لوحة الترخيص
+    const activateOpenBtn = document.getElementById('activateOpenBtn');
+    if(activateOpenBtn){
+      activateOpenBtn.addEventListener('click', ()=> {
+        const ev = new CustomEvent('openActivationOverlay');
+        document.dispatchEvent(ev);
+      });
+    }
+// زر اتصل بنا
+document.getElementById('contactBtn').addEventListener('click', showContactOptions);
+
+  }
+  // دالة لعرض خيارات الاتصال
+  function showContactOptions() {
+    openModal(`
+        <p style="margin-bottom:20px;">إذا واجهتك أي صعوبات، أو لأي استفسار ، لا تتردد في الاتصال:</p>
+        <div style="display:flex; gap:10px; justify-content:center; margin-bottom:20px;">
+            <button onclick="window.open('https://www.facebook.com/profile.php?id=61582275444087', '_blank')" style="background:#1877f2; color:white; border:none; padding:10px 15px; border-radius:8px; cursor:pointer; display:flex; align-items:center; gap:5px;">
+                <i class="fa-brands fa-facebook-f"></i> فايسبوك
+            </button>
+            <button onclick="window.open('https://wa.me/213797616382', '_blank')" style="background:#25d366; color:white; border:none; padding:10px 15px; border-radius:8px; cursor:pointer; display:flex; align-items:center; gap:5px;">
+                <i class="fa-brands fa-whatsapp"></i> واتساب
+            </button>
+        </div>
+        <div style="text-align:left;margin-top:10px">
+            <button class="btn secondary" onclick="document.getElementById('modal').style.display='none'">إغلاق</button>
+        </div>
+    `);
+  }
+
+/* ===== إقلاع ===== */
+init();
+})();
+</script>
+<script>
+    // كود أزرار الاتصال المتحركة
+document.addEventListener('DOMContentLoaded', function() {
+    const contactWrapper = document.getElementById('contactWrapper');
+    const contactMain = document.getElementById('contactMain');
+    const contactChildren = document.querySelectorAll('.contact-child');
+
+    if (contactMain && contactWrapper) {
+        contactMain.addEventListener('click', function() {
+            const isShowing = contactWrapper.classList.contains('show');
+            
+            if (isShowing) {
+                // إخفاء الأزرار
+                contactWrapper.classList.remove('show');
+                contactChildren.forEach(child => {
+                    child.style.opacity = '0';
+                    child.style.transform = 'translateY(0)';
+                });
+            } else {
+                // إظهار الأزرار
+                contactWrapper.classList.add('show');
+                contactChildren.forEach((child, index) => {
+                    setTimeout(() => {
+                        child.style.opacity = '1';
+                        child.style.transform = `translateY(-${(index + 1) * 60}px)`;
+                    }, index * 100);
+                });
+            }
+        });
+    }
+
+    // إغلاق الأزرار عند النقر خارجها
+    document.addEventListener('click', function(event) {
+        if (!contactWrapper) return;
+        if (!contactWrapper.contains(event.target)) {
+            contactWrapper.classList.remove('show');
+            contactChildren.forEach(child => {
+                child.style.opacity = '0';
+                child.style.transform = 'translateY(0)';
+            });
+        }
+    });
+});
+
+</script>
+<script>
+// كود PWA - Service Worker وزر التثبيت
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function() {
+    navigator.serviceWorker.register('./sw.js')
+      .then(function(registration) {
+        console.log('ServiceWorker registered successfully');
+      })
+      .catch(function(error) {
+        console.log('ServiceWorker registration failed');
+      });
+  });
+}
+
+// عرض زر التثبيت التلقائي
+let deferredPrompt;
+const installButton = document.createElement('button');
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  
+  // إنشاء زر التثبيت
+  installButton.innerHTML = '📱 تثبيت التطبيق';
+  installButton.style.cssText = `
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: #6366f1;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 10000;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  `;
+  
+  document.body.appendChild(installButton);
+  
+  installButton.addEventListener('click', async () => {
+    installButton.style.display = 'none';
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    if (outcome === 'accepted') {
+      console.log('User accepted the install prompt');
+    }
+    deferredPrompt = null;
+  });
+});
+
+window.addEventListener('appinstalled', () => {
+  installButton.style.display = 'none';
+  deferredPrompt = null;
+  console.log('PWA was installed');
+});
+</script>
+</body>
+</html>
